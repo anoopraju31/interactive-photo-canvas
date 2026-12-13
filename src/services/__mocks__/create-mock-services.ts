@@ -1,10 +1,13 @@
 import type { Photo } from '@/types/photo';
-import type { FileStore, ImageProcessor, ImageSaver } from '@/types/services';
+import type { SkImage } from '@shopify/react-native-skia';
+
+import type { FileStore, ImageExporter, ImageProcessor, ImageSaver } from '@/types/services';
 
 export type MockServices = {
   imageProcessor: jest.Mocked<ImageProcessor>;
   fileStore: jest.Mocked<FileStore>;
   imageSaver: jest.Mocked<ImageSaver>;
+  imageExporter: jest.Mocked<ImageExporter>;
 };
 
 /**
@@ -29,6 +32,9 @@ export function createMockServices(): MockServices {
     imageSaver: {
       requestPermission: jest.fn<Promise<boolean>, []>(async () => true),
       save: jest.fn<Promise<void>, [string]>(async () => {}),
+    },
+    imageExporter: {
+      export: jest.fn<Promise<string>, [SkImage]>(async () => 'file:///tmp/export.png'),
     },
   };
 }

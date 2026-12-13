@@ -1,10 +1,10 @@
+import type { SkImage } from '@shopify/react-native-skia';
+
 import type { Photo } from './photo';
 
 /**
  * Service contracts (ARCHITECTURE.md §7). Hooks and screens depend on these interfaces;
  * concrete implementations are chosen once in `services/index.ts`.
- *
- * `ImageExporter` (canvas snapshot → file) is added in Phase 1 Step 25, when Skia is installed.
  */
 
 /** Prepares a captured photo for editing. */
@@ -28,12 +28,24 @@ export interface ImageSaver {
   save(uri: string): Promise<void>;
 }
 
+/** Turns a rendered image into a file that can be saved. */
+export interface ImageExporter {
+  /** Encodes the image as PNG into a new temp file and returns its URI. */
+  export(image: SkImage): Promise<string>;
+}
+
 export type Services = {
   imageProcessor: ImageProcessor;
   fileStore: FileStore;
   imageSaver: ImageSaver;
+  imageExporter: ImageExporter;
 };
 
 /** Why a service call failed. Hooks map these to user-facing toasts. */
 export type ServiceErrorCode =
-  'not-implemented' | 'permission-denied' | 'process-failed' | 'file-failed' | 'save-failed';
+  | 'not-implemented'
+  | 'permission-denied'
+  | 'process-failed'
+  | 'export-failed'
+  | 'file-failed'
+  | 'save-failed';

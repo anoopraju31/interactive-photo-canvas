@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PermissionGate } from '@/components/shared/permission-gate';
 import { useCameraPermission } from '@/hooks/use-camera-permission';
 import { useCapturePhoto } from '@/hooks/use-capture-photo';
+import { useResetEditorOnFocus } from '@/hooks/use-reset-editor-on-focus';
 
 import { ShutterButton } from './shutter-button';
 
@@ -20,6 +21,7 @@ export function CameraScreen() {
 
   // The camera remounts on return, so wait for its new onCameraReady before enabling the shutter.
   useFocusEffect(useCallback(() => () => setIsReady(false), []));
+  useResetEditorOnFocus();
 
   return (
     <PermissionGate

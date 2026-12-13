@@ -6,6 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { placeSticker } from '@/features/editor/tools/sticker';
 import { useCanvasLayout } from '@/hooks/use-canvas-layout';
+import { useExportImage } from '@/hooks/use-export-image';
 import { useEditorStore } from '@/store/editor';
 import { selectCanUndo } from '@/store/editor/selectors';
 
@@ -46,6 +47,7 @@ export function EditorScreen() {
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
   const [stickersOpen, setStickersOpen] = useState(false);
+  const { exportImage, isExporting } = useExportImage(canvasSize);
 
   // No photo (e.g. the app was restored on this route): start again from the camera.
   if (!photo) {
@@ -54,7 +56,12 @@ export function EditorScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-ink-950">
-      <EditorTopBar canUndo={canUndo} onUndo={undo} />
+      <EditorTopBar
+        canUndo={canUndo}
+        onUndo={undo}
+        onExport={canvasSize ? exportImage : undefined}
+        isExporting={isExporting}
+      />
       <View className="flex-1 items-center justify-center px-4 py-2" onLayout={onLayout}>
         {canvasSize ? (
           <EditorCanvas
