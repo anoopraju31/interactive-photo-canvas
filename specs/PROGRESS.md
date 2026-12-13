@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 17: Photo capture**
+Current step: **Step 18: Canvas dependencies**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -27,8 +27,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 14   | Expo service implementations      | ✅     | feat(services): add expo image processor, file store and image saver            | 2026-12-13 |
 | 15   | Editor store                      | ✅     | feat(store): add editor store with document, tool, selection and history slices | 2026-12-13 |
 | 16   | Camera permission                 | ✅     | feat(camera): add camera permission hook and permission gate                    | 2026-12-13 |
-| 17   | Photo capture                     | 🔍     |                                                                                 |            |
-| 18   | Canvas dependencies               | ⬜     |                                                                                 |            |
+| 17   | Photo capture                     | ✅     | feat(camera): add camera preview, shutter and capture flow                      | 2026-12-13 |
+| 18   | Canvas dependencies               | 🔍     |                                                                                 |            |
 | 19   | Photo on the canvas               | ⬜     |                                                                                 |            |
 | 20   | Pen tool                          | ⬜     |                                                                                 |            |
 | 21   | Drawing controls                  | ⬜     |                                                                                 |            |
@@ -93,3 +93,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 15: history rule: discrete actions (`addElement`, `removeElement`, `clearElements`) call `pushHistory()` themselves; `updateElement` does not, so gestures call `pushHistory()` once at start. `removeElement`/`clearElements`/`undo`/`setTool` keep the selection valid (cleared if its element is gone; tool switch clears it). History capped at `MAX_HISTORY` 50. Slice and store types in `store/editor/types.ts`; `test-helpers.ts` has fixtures and `resetEditorStore`. Devtools enabled in dev and no-ops without the Redux DevTools extension. Selectors: `selectCanUndo`, `selectHasEdits`, `selectSelectedElement`.
 - Step 16: `expo-camera` config plugin added by hand (`expo install` did not add it) with the camera message and microphone off (no `RECORD_AUDIO`, no mic usage string). Permission states: `loading` / `undetermined` / `denied` (can ask again) / `blocked` (Settings only) / `granted`. The hook re-checks on return to foreground, so changes in Settings apply without a restart. `PermissionGate` takes the status as a prop (no store or hook inside) so it can be reused, e.g. for photo library access. `CameraScreen` wraps its placeholder in the gate; Step 17 replaces the placeholder. The hook uses `expo-camera` directly (no service): permission UI is part of the camera screen per ARCHITECTURE.md §7.
 - Step 17: capture logic is in a new `hooks/use-capture-photo.ts` (screen stays a container). `skipProcessing` stays off, so the camera returns correctly oriented pixels (resolves the Step 14 orientation question; still confirm on device). Each capture deletes the raw file and the previous photo, then `reset()` + `setPhoto()`. Errors show "Couldn't take the photo. Try again." `CameraView` is unmounted when the screen is not focused (the `active` prop is iOS-only); the shutter waits for `onCameraReady` after each remount. The wireframe's top-left [x] is left out: the camera is the root screen, so there is nothing to close. The editor still shows a placeholder until Step 19.
+- Step 18: installed Skia 2.14 and Gesture Handler 3.3. No Reanimated Babel plugin added (18.1): `babel-preset-expo` already adds the Worklets plugin when the package is installed, and listing it again would run it twice. **Jest fix for Reanimated (from Step 12):** `jest.resolver.js` swaps Reanimated's `initializers.native` for the portable file (it throws under Jest), and `jest.setup.ts` mocks Worklets and Reanimated with their shipped mocks. Gesture Handler's and Skia's jest setup files are in `setupFiles`; Skia is added to `transformIgnorePatterns`. Tests that need real Skia (CanvasKit) add the docblock `@jest-environment @shopify/react-native-skia/jestEnv.js`. **Skia 2.x API change:** `SkPath` is immutable; build paths with `Skia.PathBuilder.Make()` … `.build()`. Step 20 (`utils/path.ts`, live stroke) must use the builder.

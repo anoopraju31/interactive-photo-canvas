@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import { hide as hideSplash, preventAutoHideAsync } from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ServicesProvider } from '@/components/shared/services-provider';
@@ -47,18 +48,20 @@ export default function RootLayout() {
   }
 
   return (
-    <SafeAreaProvider>
-      <ServicesProvider services={services}>
-        <StatusBar style="light" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: palette.ink[950] },
-            animation: 'slide_from_right',
-          }}
-        />
-        <ToastHost />
-      </ServicesProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ServicesProvider services={services}>
+          <StatusBar style="light" />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: palette.ink[950] },
+              animation: 'slide_from_right',
+            }}
+          />
+          <ToastHost />
+        </ServicesProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
