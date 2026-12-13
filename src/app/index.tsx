@@ -2,8 +2,8 @@ import { Text, View } from 'react-native';
 
 export default function Index() {
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text>Interactive Photo Canvas</Text>
+    <View className="flex-1 items-center justify-center bg-ink-950">
+      <Text className="text-body text-lime">Interactive Photo Canvas</Text>
     </View>
   );
 }

@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 4: Unit testing setup**
+Current step: **Step 5: Styling system**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -14,8 +14,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 1    | Scaffold the project              | ✅     | chore(app): scaffold expo app with router, strict typescript and src layout | 2026-12-13 |
 | 2    | Linting and formatting            | ✅     | chore(config): add eslint and prettier with boundary rules                  | 2026-12-13 |
 | 3    | Pre-commit hooks                  | ✅     | chore(config): add husky pre-commit hook with lint-staged                   | 2026-12-13 |
-| 4    | Unit testing setup                | 🔍     |                                                                             |            |
-| 5    | Styling system                    | ⬜     |                                                                             |            |
+| 4    | Unit testing setup                | ✅     | chore(config): add jest with jest-expo and react native testing library     | 2026-12-13 |
+| 5    | Styling system                    | 🔍     |                                                                             |            |
 | 6    | Fonts and root layout             | ⬜     |                                                                             |            |
 | 7    | Development build                 | ⬜     |                                                                             |            |
 | 8    | Navigation skeleton               | ⬜     |                                                                             |            |
@@ -80,3 +80,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 2: added `react-dom` (matching `react`) to fix an npm peer conflict from Expo Router web tabs; added `eslint-import-resolver-typescript` so import rules resolve `@/`; `no-explicit-any` scoped to TS files; added `.gitattributes` (LF) so `format:check` passes on Windows checkouts. `prettier-plugin-tailwindcss` is left for Step 5.
 - Step 3: lint-staged runs eslint and prettier only; the related-tests command is added in Step 4 with Jest. Hook check (3.4) is left to the developer.
 - Step 4: TS 6 no longer auto-includes `@types/*`, so `tsconfig.json` sets `types: ["jest"]`. RNTL 14 needs `test-renderer` and has async `render`. Jest packages installed with `npm i -D` (`expo install` puts them in `dependencies`). `src/__tests__/smoke.test.tsx` is temporary; remove it when real tests land (Step 10).
+- Step 5: NativeWind 4.2 needs Reanimated, so `react-native-reanimated` + `react-native-worklets` are installed here instead of Step 18. `babel-preset-expo` added as a dev dep (custom `babel.config.js` must resolve it). `nativewind-env.d.ts` also references `expo/types` (declares `*.css`; TS 6 checks side-effect imports). Tailwind colours are replaced, not extended, so only palette tokens exist; `fontWeight` core plugin is disabled so `font-bold`/`font-medium` are family tokens only. Expo CLI adds `nativewind-env.d.ts` to tsconfig `include` on start (harmless).
