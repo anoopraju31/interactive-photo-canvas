@@ -11,7 +11,7 @@ Update this file after every commit: set the status, fill in the commit message 
 
 | Step | Title | Status | Commit message | Date |
 |---|---|---|---|---|
-| 1 | Scaffold the project | ⬜ | | |
+| 1 | Scaffold the project | 🔍 | | |
 | 2 | Linting and formatting | ⬜ | | |
 | 3 | Pre-commit hooks | ⬜ | | |
 | 4 | Unit testing setup | ⬜ | | |
