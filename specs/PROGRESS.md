@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 6: Fonts and root layout**
+Current step: **Step 7: Development build**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -16,8 +16,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 3    | Pre-commit hooks                  | ✅     | chore(config): add husky pre-commit hook with lint-staged                   | 2026-12-13 |
 | 4    | Unit testing setup                | ✅     | chore(config): add jest with jest-expo and react native testing library     | 2026-12-13 |
 | 5    | Styling system                    | ✅     | chore(config): add nativewind and tailwind design tokens                    | 2026-12-13 |
-| 6    | Fonts and root layout             | 🔍     |                                                                             |            |
-| 7    | Development build                 | ⬜     |                                                                             |            |
+| 6    | Fonts and root layout             | ✅     | feat(app): load brand fonts and set up root layout                          | 2026-12-13 |
+| 7    | Development build                 | 🔍     |                                                                             |            |
 | 8    | Navigation skeleton               | ⬜     |                                                                             |            |
 | 9    | Domain types and constants        | ⬜     |                                                                             |            |
 | 10   | Utilities                         | ⬜     |                                                                             |            |
@@ -82,3 +82,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 4: TS 6 no longer auto-includes `@types/*`, so `tsconfig.json` sets `types: ["jest"]`. RNTL 14 needs `test-renderer` and has async `render`. Jest packages installed with `npm i -D` (`expo install` puts them in `dependencies`). `src/__tests__/smoke.test.tsx` is temporary; remove it when real tests land (Step 10).
 - Step 5: NativeWind 4.2 needs Reanimated, so `react-native-reanimated` + `react-native-worklets` are installed here instead of Step 18. `babel-preset-expo` added as a dev dep (custom `babel.config.js` must resolve it). `nativewind-env.d.ts` also references `expo/types` (declares `*.css`; TS 6 checks side-effect imports). Tailwind colours are replaced, not extended, so only palette tokens exist; `fontWeight` core plugin is disabled so `font-bold`/`font-medium` are family tokens only. Expo CLI adds `nativewind-env.d.ts` to tsconfig `include` on start (harmless).
 - Step 6: fonts imported per weight (`@expo-google-fonts/<family>/<weight>`) so only the 5 used faces are bundled. Splash uses named imports (`import/namespace` cannot follow its platform re-exports). On a font load error the app renders with system fonts instead of hanging on the splash. Splash colour and dark `userInterfaceStyle` are left for Step 7 (`app.json`).
+- Step 7: bundle ID `com.anoopraju.interactivephotocanvas` (iOS + Android) is a default; confirm before the first store build, it cannot change after publishing. `supportsTablet: false` (portrait phone app). Splash and root background use `ink-950`. Icons are still the template defaults. The EAS build and on-device run (7.2) are done by the developer.
