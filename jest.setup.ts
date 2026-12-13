@@ -1,3 +1,6 @@
-// Global test setup. Library mocks shared by all tests (e.g. Reanimated, Skia) are added here
-// in the steps that install those libraries. RNTL matchers load automatically on import.
-export {};
+import mockSafeAreaContext from 'react-native-safe-area-context/jest/mock';
+
+// Global test setup. RNTL matchers load automatically on import.
+
+// Fixed safe-area insets so components using useSafeAreaInsets render without a provider.
+jest.mock('react-native-safe-area-context', () => mockSafeAreaContext);

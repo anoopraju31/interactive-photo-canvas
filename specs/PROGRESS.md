@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 11: Button components**
+Current step: **Step 12: Feedback components**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -21,8 +21,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 8    | Navigation skeleton               | ✅     | feat(app): add camera and editor route skeleton                             | 2026-12-13 |
 | 9    | Domain types and constants        | ✅     | feat(editor): add domain types and editor constants                         | 2026-12-13 |
 | 10   | Utilities                         | ✅     | feat(editor): add id and geometry utilities with tests                      | 2026-12-13 |
-| 11   | Button components                 | 🔍     |                                                                             |            |
-| 12   | Feedback components               | ⬜     |                                                                             |            |
+| 11   | Button components                 | ✅     | feat(ui): add button and icon button components                             | 2026-12-13 |
+| 12   | Feedback components               | 🔍     |                                                                             |            |
 | 13   | Service contracts and DI          | ⬜     |                                                                             |            |
 | 14   | Expo service implementations      | ⬜     |                                                                             |            |
 | 15   | Editor store                      | ⬜     |                                                                             |            |
@@ -87,3 +87,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 9: values not in the spec, chosen as defaults: brush sizes 4 / 8 / 16 pt (default 8), default pen colour white, sticker pinch scale 0.25–4, selection dash 6/4 with 6 pt padding. `PEN_COLORS` and `BRUSH_SIZES` carry a `label` for accessibility. Sticker `rotation` is in radians. Added shared `Size`, `Point`, `Rect` types to `types/editor.ts` for geometry (Step 10).
 - Step 10: removed the temporary smoke test. `geometry.ts` also has `photoScale`, `rectCenter` and `clamp` (needed for export scaling, sticker placement and pinch limits). Hit-testing is still Step 24.1. `coverage/` is not in `.gitignore` yet.
 - Step 11: added `@expo/vector-icons` (not bundled in SDK 58) using Feather, and `expo-asset` (required by `expo-font` at runtime; its config plugin was added to `app.json`). Buttons are 44 pt tall (`min-h-11`), use `active:scale-[0.97]`, and `Button` has a `loading` state for Export. Small component tests added for press, disabled, loading and accessibility state.
+- Step 12: `ui/` cannot read stores, so `ui/toast.tsx` is presentational and a new `components/shared/toast-host.tsx` reads `store/toast`, runs the 2.5 s auto-hide and is mounted in `_layout.tsx`. Toast types live in `types/toast.ts`. A newer toast replaces the current one; `hide(id)` ignores stale ids. The toast animates with RN `Animated`, not Reanimated, because Reanimated 4.7 fails to load under Jest. **Step 18 must fix this**: with Jest, `initializers.native.ts` calls `setCSSEventHandler` on the JS fallback module, which throws even through `react-native-reanimated/mock`. `jest.setup.ts` now mocks `react-native-safe-area-context`.

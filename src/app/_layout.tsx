@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ToastHost } from '@/components/shared/toast-host';
 import { palette } from '@/constants/palette';
 
 // Keep the splash screen up until the fonts are ready.
@@ -53,6 +54,7 @@ export default function RootLayout() {
           animation: 'slide_from_right',
         }}
       />
+      <ToastHost />
     </SafeAreaProvider>
   );
 }
