@@ -12,8 +12,10 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ServicesProvider } from '@/components/shared/services-provider';
 import { ToastHost } from '@/components/shared/toast-host';
 import { palette } from '@/constants/palette';
+import { services } from '@/services';
 
 // Keep the splash screen up until the fonts are ready.
 preventAutoHideAsync();
@@ -46,15 +48,17 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: palette.ink[950] },
-          animation: 'slide_from_right',
-        }}
-      />
-      <ToastHost />
+      <ServicesProvider services={services}>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: palette.ink[950] },
+            animation: 'slide_from_right',
+          }}
+        />
+        <ToastHost />
+      </ServicesProvider>
     </SafeAreaProvider>
   );
 }

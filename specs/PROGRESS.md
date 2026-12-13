@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 12: Feedback components**
+Current step: **Step 13: Service contracts and DI**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -22,8 +22,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 9    | Domain types and constants        | ✅     | feat(editor): add domain types and editor constants                         | 2026-12-13 |
 | 10   | Utilities                         | ✅     | feat(editor): add id and geometry utilities with tests                      | 2026-12-13 |
 | 11   | Button components                 | ✅     | feat(ui): add button and icon button components                             | 2026-12-13 |
-| 12   | Feedback components               | 🔍     |                                                                             |            |
-| 13   | Service contracts and DI          | ⬜     |                                                                             |            |
+| 12   | Feedback components               | ✅     | feat(ui): add confirm dialog and toast with zustand store                   | 2026-12-13 |
+| 13   | Service contracts and DI          | 🔍     |                                                                             |            |
 | 14   | Expo service implementations      | ⬜     |                                                                             |            |
 | 15   | Editor store                      | ⬜     |                                                                             |            |
 | 16   | Camera permission                 | ⬜     |                                                                             |            |
@@ -88,3 +88,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 10: removed the temporary smoke test. `geometry.ts` also has `photoScale`, `rectCenter` and `clamp` (needed for export scaling, sticker placement and pinch limits). Hit-testing is still Step 24.1. `coverage/` is not in `.gitignore` yet.
 - Step 11: added `@expo/vector-icons` (not bundled in SDK 58) using Feather, and `expo-asset` (required by `expo-font` at runtime; its config plugin was added to `app.json`). Buttons are 44 pt tall (`min-h-11`), use `active:scale-[0.97]`, and `Button` has a `loading` state for Export. Small component tests added for press, disabled, loading and accessibility state.
 - Step 12: `ui/` cannot read stores, so `ui/toast.tsx` is presentational and a new `components/shared/toast-host.tsx` reads `store/toast`, runs the 2.5 s auto-hide and is mounted in `_layout.tsx`. Toast types live in `types/toast.ts`. A newer toast replaces the current one; `hide(id)` ignores stale ids. The toast animates with RN `Animated`, not Reanimated, because Reanimated 4.7 fails to load under Jest. **Step 18 must fix this**: with Jest, `initializers.native.ts` calls `setCSSEventHandler` on the JS fallback module, which throws even through `react-native-reanimated/mock`. `jest.setup.ts` now mocks `react-native-safe-area-context`.
+- Step 13: `ImageExporter` left out of `Services` until Step 25 (needs Skia `SkImage`). `services/index.ts` (composition root) exists now with placeholder implementations that throw `ServiceError('not-implemented')`, so the provider can be mounted; Step 14 swaps in the Expo ones. Typed errors: `ServiceError` + `isServiceError` in `services/errors.ts`, codes in `types/services.ts`. `ServicesContext` lives in `hooks/use-services.ts` (hooks must not import components). Mock factory: `services/__mocks__/create-mock-services.ts`.
