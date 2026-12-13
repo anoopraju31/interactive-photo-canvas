@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 13: Service contracts and DI**
+Current step: **Step 14: Expo service implementations**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -23,8 +23,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 10   | Utilities                         | ✅     | feat(editor): add id and geometry utilities with tests                      | 2026-12-13 |
 | 11   | Button components                 | ✅     | feat(ui): add button and icon button components                             | 2026-12-13 |
 | 12   | Feedback components               | ✅     | feat(ui): add confirm dialog and toast with zustand store                   | 2026-12-13 |
-| 13   | Service contracts and DI          | 🔍     |                                                                             |            |
-| 14   | Expo service implementations      | ⬜     |                                                                             |            |
+| 13   | Service contracts and DI          | ✅     | feat(services): add service contracts and services provider                 | 2026-12-13 |
+| 14   | Expo service implementations      | 🔍     |                                                                             |            |
 | 15   | Editor store                      | ⬜     |                                                                             |            |
 | 16   | Camera permission                 | ⬜     |                                                                             |            |
 | 17   | Photo capture                     | ⬜     |                                                                             |            |
@@ -89,3 +89,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 11: added `@expo/vector-icons` (not bundled in SDK 58) using Feather, and `expo-asset` (required by `expo-font` at runtime; its config plugin was added to `app.json`). Buttons are 44 pt tall (`min-h-11`), use `active:scale-[0.97]`, and `Button` has a `loading` state for Export. Small component tests added for press, disabled, loading and accessibility state.
 - Step 12: `ui/` cannot read stores, so `ui/toast.tsx` is presentational and a new `components/shared/toast-host.tsx` reads `store/toast`, runs the 2.5 s auto-hide and is mounted in `_layout.tsx`. Toast types live in `types/toast.ts`. A newer toast replaces the current one; `hide(id)` ignores stale ids. The toast animates with RN `Animated`, not Reanimated, because Reanimated 4.7 fails to load under Jest. **Step 18 must fix this**: with Jest, `initializers.native.ts` calls `setCSSEventHandler` on the JS fallback module, which throws even through `react-native-reanimated/mock`. `jest.setup.ts` now mocks `react-native-safe-area-context`.
 - Step 13: `ImageExporter` left out of `Services` until Step 25 (needs Skia `SkImage`). `services/index.ts` (composition root) exists now with placeholder implementations that throw `ServiceError('not-implemented')`, so the provider can be mounted; Step 14 swaps in the Expo ones. Typed errors: `ServiceError` + `isServiceError` in `services/errors.ts`, codes in `types/services.ts`. `ServicesContext` lives in `hooks/use-services.ts` (hooks must not import components). Mock factory: `services/__mocks__/create-mock-services.ts`.
+- Step 14: SDK 58 APIs: `ImageManipulator.manipulate(uri, { maxWidth, maxHeight })` (downsamples while decoding) + `renderAsync`/`saveAsync`; expo-file-system `File`/`Paths.cache`; expo-media-library new API (`requestPermissionsAsync(true, ['photo'])`, `Asset.create`) because the old functions throw at runtime in SDK 58. Normalized photo is JPEG at `PHOTO_JPEG_QUALITY` 0.9. `normalize` does not delete the original capture; the capture hook (Step 17) should remove it with `fileStore.remove`. EXIF orientation is assumed to be baked in by the manipulator: verify on device in Step 17. Jest `testTimeout` raised to 15 s (coverage runs timed out). **Follow-up (before store release):** the media-library plugin adds `READ_MEDIA_IMAGES` and `READ/WRITE_EXTERNAL_STORAGE` on Android; write-only saving may not need them, and Play restricts `READ_MEDIA_IMAGES`. Test on device, then consider `android.blockedPermissions`.

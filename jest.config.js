@@ -7,4 +7,6 @@ module.exports = {
   },
   testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/android/', '/ios/'],
   clearMocks: true,
+  // Coverage runs and slow machines can push the first render in a suite past Jest's 5 s default.
+  testTimeout: 15000,
 };

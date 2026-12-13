@@ -12,3 +12,6 @@ export const STICKER_MAX_SCALE = 4;
 export const SELECTION_STROKE_WIDTH = 2;
 export const SELECTION_DASH = [6, 4] as const;
 export const SELECTION_PADDING = 6;
+
+/** JPEG quality for the normalized photo (0–1). High, because it is the base for every edit. */
+export const PHOTO_JPEG_QUALITY = 0.9;
