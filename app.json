@@ -44,6 +44,14 @@
           "isAccessMediaLocationEnabled": false,
           "granularPermissions": ["photo"]
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use your camera to take the photo you edit.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
       ]
     ],
     "scheme": "interactive-photo-canvas",
