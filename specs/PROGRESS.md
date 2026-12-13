@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 16: Camera permission**
+Current step: **Step 17: Photo capture**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -26,8 +26,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 13   | Service contracts and DI          | ✅     | feat(services): add service contracts and services provider                     | 2026-12-13 |
 | 14   | Expo service implementations      | ✅     | feat(services): add expo image processor, file store and image saver            | 2026-12-13 |
 | 15   | Editor store                      | ✅     | feat(store): add editor store with document, tool, selection and history slices | 2026-12-13 |
-| 16   | Camera permission                 | 🔍     |                                                                                 |            |
-| 17   | Photo capture                     | ⬜     |                                                                                 |            |
+| 16   | Camera permission                 | ✅     | feat(camera): add camera permission hook and permission gate                    | 2026-12-13 |
+| 17   | Photo capture                     | 🔍     |                                                                                 |            |
 | 18   | Canvas dependencies               | ⬜     |                                                                                 |            |
 | 19   | Photo on the canvas               | ⬜     |                                                                                 |            |
 | 20   | Pen tool                          | ⬜     |                                                                                 |            |
@@ -92,3 +92,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 14: SDK 58 APIs: `ImageManipulator.manipulate(uri, { maxWidth, maxHeight })` (downsamples while decoding) + `renderAsync`/`saveAsync`; expo-file-system `File`/`Paths.cache`; expo-media-library new API (`requestPermissionsAsync(true, ['photo'])`, `Asset.create`) because the old functions throw at runtime in SDK 58. Normalized photo is JPEG at `PHOTO_JPEG_QUALITY` 0.9. `normalize` does not delete the original capture; the capture hook (Step 17) should remove it with `fileStore.remove`. EXIF orientation is assumed to be baked in by the manipulator: verify on device in Step 17. Jest `testTimeout` raised to 15 s (coverage runs timed out). **Follow-up (before store release):** the media-library plugin adds `READ_MEDIA_IMAGES` and `READ/WRITE_EXTERNAL_STORAGE` on Android; write-only saving may not need them, and Play restricts `READ_MEDIA_IMAGES`. Test on device, then consider `android.blockedPermissions`.
 - Step 15: history rule: discrete actions (`addElement`, `removeElement`, `clearElements`) call `pushHistory()` themselves; `updateElement` does not, so gestures call `pushHistory()` once at start. `removeElement`/`clearElements`/`undo`/`setTool` keep the selection valid (cleared if its element is gone; tool switch clears it). History capped at `MAX_HISTORY` 50. Slice and store types in `store/editor/types.ts`; `test-helpers.ts` has fixtures and `resetEditorStore`. Devtools enabled in dev and no-ops without the Redux DevTools extension. Selectors: `selectCanUndo`, `selectHasEdits`, `selectSelectedElement`.
 - Step 16: `expo-camera` config plugin added by hand (`expo install` did not add it) with the camera message and microphone off (no `RECORD_AUDIO`, no mic usage string). Permission states: `loading` / `undetermined` / `denied` (can ask again) / `blocked` (Settings only) / `granted`. The hook re-checks on return to foreground, so changes in Settings apply without a restart. `PermissionGate` takes the status as a prop (no store or hook inside) so it can be reused, e.g. for photo library access. `CameraScreen` wraps its placeholder in the gate; Step 17 replaces the placeholder. The hook uses `expo-camera` directly (no service): permission UI is part of the camera screen per ARCHITECTURE.md §7.
+- Step 17: capture logic is in a new `hooks/use-capture-photo.ts` (screen stays a container). `skipProcessing` stays off, so the camera returns correctly oriented pixels (resolves the Step 14 orientation question; still confirm on device). Each capture deletes the raw file and the previous photo, then `reset()` + `setPhoto()`. Errors show "Couldn't take the photo. Try again." `CameraView` is unmounted when the screen is not focused (the `active` prop is iOS-only); the shutter waits for `onCameraReady` after each remount. The wireframe's top-left [x] is left out: the camera is the root screen, so there is nothing to close. The editor still shows a placeholder until Step 19.
