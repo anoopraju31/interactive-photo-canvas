@@ -14,6 +14,39 @@ Specs live in [`specs/`](specs/): product scope in `phases/PHASE-1.md`, structur
 `ARCHITECTURE.md`, visuals in `DESIGN.md`, rules in `CONVENTIONS.md`, and progress in
 `PROGRESS.md`.
 
+## Demo
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/demo/camera.jpeg" width="200" alt="Camera screen with the shutter button" /><br />
+      <sub>Camera</sub>
+    </td>
+    <td align="center">
+      <img src="assets/demo/edit-screen.jpeg" width="200" alt="Editor with the photo, pen colours, brush sizes and toolbar" /><br />
+      <sub>Editor: pen colours, sizes, toolbar</sub>
+    </td>
+    <td align="center">
+      <img src="assets/demo/sticker-list.jpeg" width="200" alt="Sticker sheet with eight stickers in a grid over the dimmed editor" /><br />
+      <sub>Sticker sheet</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="assets/demo/sticker.jpeg" width="200" alt="A selected Super star sticker with a dashed outline and delete button over drawn strokes" /><br />
+      <sub>Select: move, pinch, delete</sub>
+    </td>
+    <td align="center">
+      <img src="assets/demo/save.jpeg" width="200" alt="Saved to gallery toast after export" /><br />
+      <sub>Export: saved to gallery</sub>
+    </td>
+    <td align="center">
+      <img src="assets/demo/sticker-added.jpeg" width="200" alt="The exported photo with strokes and the sticker, without selection UI" /><br />
+      <sub>Exported photo (no selection UI)</sub>
+    </td>
+  </tr>
+</table>
+
 ## Setup
 
 Requirements: a current Node LTS, npm, and an iPhone or Android phone (or simulator/emulator).
