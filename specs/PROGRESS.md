@@ -13,7 +13,7 @@ Update this file after every commit: set the status, fill in the commit message 
 | ---- | --------------------------------- | ------ | --------------------------------------------------------------------------- | ---------- |
 | 1    | Scaffold the project              | ✅     | chore(app): scaffold expo app with router, strict typescript and src layout | 2026-12-13 |
 | 2    | Linting and formatting            | ✅     | chore(config): add eslint and prettier with boundary rules                  | 2026-12-13 |
-| 3    | Pre-commit hooks                  | ⬜     |                                                                             |            |
+| 3    | Pre-commit hooks                  | 🔍     |                                                                             |            |
 | 4    | Unit testing setup                | ⬜     |                                                                             |            |
 | 5    | Styling system                    | ⬜     |                                                                             |            |
 | 6    | Fonts and root layout             | ⬜     |                                                                             |            |
@@ -78,3 +78,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Before Step 14: check the SDK 58 `expo-file-system` API.
 - Open: should clear all be undoable? FR-7 does not say. Proposed: yes, as one history entry.
 - Step 2: added `react-dom` (matching `react`) to fix an npm peer conflict from Expo Router web tabs; added `eslint-import-resolver-typescript` so import rules resolve `@/`; `no-explicit-any` scoped to TS files; added `.gitattributes` (LF) so `format:check` passes on Windows checkouts. `prettier-plugin-tailwindcss` is left for Step 5.
+- Step 3: lint-staged runs eslint and prettier only; the related-tests command is added in Step 4 with Jest. Hook check (3.4) is left to the developer.
