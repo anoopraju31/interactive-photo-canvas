@@ -208,6 +208,7 @@ A small separate `store/toast` holds toast messages.
 export type ElementRenderer<T extends CanvasElement> = React.FC<{
   element: T;
   isSelected: boolean;
+  canvasSize: Size; // stickers are sized relative to the canvas width
 }>;
 
 // features/editor/renderers/index.ts
@@ -225,14 +226,18 @@ The mapped type makes TypeScript fail the build if a new element type is added w
 
 ```ts
 // features/editor/tools/types.ts
-export type ToolContext = { canvasSize: { width: number; height: number } };
+export type ToolContext = { canvasSize: Size };
+export type ToolHandle = {
+  gesture: PanGesture | ComposedGesture; // Gesture Handler 3 hook API
+  overlay?: ReactNode; // Skia nodes above the elements, e.g. the live stroke
+};
 export interface Tool {
   id: ToolId;
-  useGesture(ctx: ToolContext): GestureType;
+  useTool(ctx: ToolContext): ToolHandle;
 }
 ```
 
-The canvas asks the registry for the active tool's gesture and attaches it to a single `GestureDetector`. Only one tool's gesture is active at a time, which avoids drawing/sticker gesture conflicts.
+The canvas asks the registry for the active tool, attaches its gesture to a single `GestureDetector` and draws its overlay. Only one tool's gesture is active at a time, which avoids drawing/sticker gesture conflicts. The tool surface is keyed by the tool id, so switching tools remounts it and each tool can use its own hooks.
 
 ## 7. Services and dependency injection
 

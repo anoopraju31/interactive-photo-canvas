@@ -84,4 +84,10 @@ describe('EditorCanvas', () => {
 
     expect(screen.queryByRole('button', { name: 'Delete sticker' })).not.toBeOnTheScreen();
   });
+
+  it('shows a spinner while the photo loads', async () => {
+    await renderWithSelection('pen');
+
+    expect(screen.getByLabelText('Loading photo')).toBeOnTheScreen();
+  });
 });

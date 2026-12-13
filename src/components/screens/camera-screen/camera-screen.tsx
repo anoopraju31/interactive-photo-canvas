@@ -8,14 +8,18 @@ import { PermissionGate } from '@/components/shared/permission-gate';
 import { useCameraPermission } from '@/hooks/use-camera-permission';
 import { useCapturePhoto } from '@/hooks/use-capture-photo';
 import { useResetEditorOnFocus } from '@/hooks/use-reset-editor-on-focus';
+import { useToast } from '@/hooks/use-toast';
 
 import { ShutterButton } from './shutter-button';
+
+export const CAMERA_ERROR_MESSAGE = "Couldn't start the camera. Close the app and try again.";
 
 export function CameraScreen() {
   const { status, request, openSettings } = useCameraPermission();
   const cameraRef = useRef<CameraView>(null);
   const [isReady, setIsReady] = useState(false);
   const { capture, isCapturing } = useCapturePhoto(cameraRef);
+  const toast = useToast();
   // Unmount the camera while the editor is on top: `active` only pauses it on iOS.
   const isFocused = useIsFocused();
 
@@ -42,7 +46,10 @@ export function CameraScreen() {
             mode="picture"
             animateShutter
             onCameraReady={() => setIsReady(true)}
-            onMountError={(event) => console.warn('Camera failed to start', event.message)}
+            onMountError={(event) => {
+              console.warn('Camera failed to start', event.message);
+              toast.error(CAMERA_ERROR_MESSAGE);
+            }}
             style={{ flex: 1 }}
           />
         ) : null}

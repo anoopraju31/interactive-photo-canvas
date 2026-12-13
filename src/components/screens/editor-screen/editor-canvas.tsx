@@ -1,13 +1,18 @@
 import { Canvas, Image, useImage, type SkImage } from '@shopify/react-native-skia';
-import { View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 
+import { palette } from '@/constants/palette';
 import { CanvasElementView } from '@/features/editor/renderers';
 import { tools, type Tool } from '@/features/editor/tools';
+import { useToast } from '@/hooks/use-toast';
 import type { CanvasElement, Size, ToolId } from '@/types/editor';
 import { stickerSelectionRect } from '@/utils/geometry';
 
 import { SelectionDeleteButton } from './selection-delete-button';
+
+export const PHOTO_LOAD_ERROR_MESSAGE = "Couldn't open the photo. Go back and take it again.";
 
 export type EditorCanvasProps = {
   photoUri: string;
@@ -32,7 +37,13 @@ export function EditorCanvas({
   activeTool,
   onDelete,
 }: EditorCanvasProps) {
-  const image = useImage(photoUri, (error) => console.warn('Could not load photo', error));
+  const toast = useToast();
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const image = useImage(photoUri, (error) => {
+    console.warn('Could not load photo', error);
+    setPhotoFailed(true);
+    toast.error(PHOTO_LOAD_ERROR_MESSAGE);
+  });
   const selected = elements.find((el) => el.id === selectedId);
   const selection =
     activeTool === 'select' && selected?.type === 'sticker'
@@ -56,6 +67,17 @@ export function EditorCanvas({
         elements={elements}
         selectedId={selectedId}
       />
+      {!image ? (
+        <View pointerEvents="none" className="absolute inset-0 items-center justify-center p-6">
+          {photoFailed ? (
+            <Text className="text-center font-body text-body text-ink-200">
+              {PHOTO_LOAD_ERROR_MESSAGE}
+            </Text>
+          ) : (
+            <ActivityIndicator color={palette.ink[200]} accessibilityLabel="Loading photo" />
+          )}
+        </View>
+      ) : null}
       {selected && selection ? (
         <SelectionDeleteButton
           selection={selection}

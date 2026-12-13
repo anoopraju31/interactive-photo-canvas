@@ -66,7 +66,8 @@ export function EditorScreen() {
       <EditorTopBar
         canUndo={canUndo}
         onUndo={undo}
-        onDiscard={discard.requestDiscard}
+        // No leaving mid-save: the export finishes, then returns to the camera itself.
+        onDiscard={isExporting ? undefined : discard.requestDiscard}
         onExport={canvasSize ? exportImage : undefined}
         isExporting={isExporting}
       />
