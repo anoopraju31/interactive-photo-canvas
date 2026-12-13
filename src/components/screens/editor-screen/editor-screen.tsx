@@ -28,6 +28,7 @@ export function EditorScreen() {
     setColor,
     setStrokeWidth,
     undo,
+    removeElement,
   } = useEditorStore(
     useShallow((s) => ({
       photo: s.photo,
@@ -40,6 +41,7 @@ export function EditorScreen() {
       setColor: s.setColor,
       setStrokeWidth: s.setStrokeWidth,
       undo: s.undo,
+      removeElement: s.removeElement,
     })),
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
@@ -61,6 +63,7 @@ export function EditorScreen() {
             elements={elements}
             selectedId={selectedId}
             activeTool={activeTool}
+            onDelete={removeElement}
           />
         ) : null}
       </View>

@@ -5,6 +5,9 @@ import { GestureDetector } from 'react-native-gesture-handler';
 import { CanvasElementView } from '@/features/editor/renderers';
 import { tools, type Tool } from '@/features/editor/tools';
 import type { CanvasElement, Size, ToolId } from '@/types/editor';
+import { stickerSelectionRect } from '@/utils/geometry';
+
+import { SelectionDeleteButton } from './selection-delete-button';
 
 export type EditorCanvasProps = {
   photoUri: string;
@@ -13,6 +16,8 @@ export type EditorCanvasProps = {
   elements: CanvasElement[];
   selectedId: string | null;
   activeTool: ToolId;
+  /** Deletes the selected sticker (delete button on the selection). */
+  onDelete: (id: string) => void;
 };
 
 /**
@@ -25,8 +30,14 @@ export function EditorCanvas({
   elements,
   selectedId,
   activeTool,
+  onDelete,
 }: EditorCanvasProps) {
   const image = useImage(photoUri, (error) => console.warn('Could not load photo', error));
+  const selected = elements.find((el) => el.id === selectedId);
+  const selection =
+    activeTool === 'select' && selected?.type === 'sticker'
+      ? stickerSelectionRect(selected, size.width)
+      : null;
 
   return (
     <View
@@ -45,6 +56,13 @@ export function EditorCanvas({
         elements={elements}
         selectedId={selectedId}
       />
+      {selected && selection ? (
+        <SelectionDeleteButton
+          selection={selection}
+          canvasSize={size}
+          onPress={() => onDelete(selected.id)}
+        />
+      ) : null}
     </View>
   );
 }

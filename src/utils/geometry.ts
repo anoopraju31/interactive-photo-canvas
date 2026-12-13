@@ -1,5 +1,6 @@
-import { STICKER_DEFAULT_WIDTH_RATIO } from '@/constants/canvas';
-import type { Point, Rect, Size } from '@/types/editor';
+import { SELECTION_PADDING, STICKER_DEFAULT_WIDTH_RATIO } from '@/constants/canvas';
+import { getSticker } from '@/constants/stickers';
+import type { CanvasElement, Point, Rect, Size, StickerElement } from '@/types/editor';
 
 /**
  * Largest rectangle with `content`'s aspect ratio that fits inside `container`, centred.
@@ -71,4 +72,49 @@ export function stickerRect(
   const width = canvasWidth * STICKER_DEFAULT_WIDTH_RATIO * scale;
   const height = natural.width > 0 ? (width * natural.height) / natural.width : 0;
   return { x: x - width / 2, y: y - height / 2, width, height };
+}
+
+/** `rect` grown by `padding` on every side. */
+export function padRect(rect: Rect, padding: number): Rect {
+  return {
+    x: rect.x - padding,
+    y: rect.y - padding,
+    width: rect.width + padding * 2,
+    height: rect.height + padding * 2,
+  };
+}
+
+/** Whether `point` is inside `rect` (edges included). */
+export function rectContains(rect: Rect, point: Point): boolean {
+  return (
+    point.x >= rect.x &&
+    point.x <= rect.x + rect.width &&
+    point.y >= rect.y &&
+    point.y <= rect.y + rect.height
+  );
+}
+
+/** Rect around a sticker where the selection outline is drawn and touches count as hits. */
+export function stickerSelectionRect(sticker: StickerElement, canvasWidth: number): Rect | null {
+  const definition = getSticker(sticker.stickerId);
+  if (!definition) return null;
+  return padRect(stickerRect(sticker, definition, canvasWidth), SELECTION_PADDING);
+}
+
+/**
+ * The topmost sticker under `point`, or `null`. Later elements are drawn on top, so they win.
+ * Strokes are not selectable in Phase 1.
+ */
+export function hitTestSticker(
+  point: Point,
+  elements: readonly CanvasElement[],
+  canvasWidth: number,
+): StickerElement | null {
+  for (let i = elements.length - 1; i >= 0; i--) {
+    const element = elements[i];
+    if (element.type !== 'sticker') continue;
+    const rect = stickerSelectionRect(element, canvasWidth);
+    if (rect && rectContains(rect, point)) return element;
+  }
+  return null;
 }

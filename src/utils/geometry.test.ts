@@ -1,10 +1,15 @@
+import { makeSticker, makeStroke } from '@/store/editor/test-helpers';
+
 import {
   canvasToPhoto,
   clamp,
   fitContain,
+  hitTestSticker,
+  padRect,
   photoScale,
   photoToCanvas,
   rectCenter,
+  rectContains,
   stickerRect,
 } from './geometry';
 
@@ -132,5 +137,48 @@ describe('stickerRect', () => {
 
   it('has no height for an empty natural size', () => {
     expect(stickerRect({ x: 0, y: 0, scale: 1 }, { width: 0, height: 0 }, 400).height).toBe(0);
+  });
+});
+
+describe('padRect and rectContains', () => {
+  it('grows a rect on every side', () => {
+    expect(padRect({ x: 10, y: 20, width: 30, height: 40 }, 5)).toEqual({
+      x: 5,
+      y: 15,
+      width: 40,
+      height: 50,
+    });
+  });
+
+  it('includes points on the edges and excludes points outside', () => {
+    const rect = { x: 0, y: 0, width: 10, height: 10 };
+
+    expect(rectContains(rect, { x: 10, y: 0 })).toBe(true);
+    expect(rectContains(rect, { x: 5, y: 5 })).toBe(true);
+    expect(rectContains(rect, { x: 10.1, y: 5 })).toBe(false);
+  });
+});
+
+describe('hitTestSticker', () => {
+  // On a 300 pt canvas a scale-1 sticker is 120 pt wide; "yes" (120 × 69) is 120 × 69 pt,
+  // plus 6 pt selection padding: x 84–216, y 159.5–240.5 around (150, 200).
+  const CANVAS_WIDTH = 300;
+  const below = makeSticker('below', { stickerId: 'yes', x: 150, y: 200 });
+  const above = makeSticker('above', { stickerId: 'yes', x: 200, y: 200 });
+
+  it('returns the topmost sticker under the point', () => {
+    expect(hitTestSticker({ x: 190, y: 200 }, [below, above], CANVAS_WIDTH)?.id).toBe('above');
+    expect(hitTestSticker({ x: 100, y: 200 }, [below, above], CANVAS_WIDTH)?.id).toBe('below');
+  });
+
+  it('counts the selection padding as part of the sticker', () => {
+    expect(hitTestSticker({ x: 86, y: 200 }, [below], CANVAS_WIDTH)?.id).toBe('below');
+  });
+
+  it('misses empty canvas, strokes and unknown stickers', () => {
+    const unknown = makeSticker('gone', { stickerId: 'gone', x: 20, y: 20 });
+
+    expect(hitTestSticker({ x: 20, y: 400 }, [below], CANVAS_WIDTH)).toBeNull();
+    expect(hitTestSticker({ x: 20, y: 20 }, [makeStroke('s'), unknown], CANVAS_WIDTH)).toBeNull();
   });
 });
