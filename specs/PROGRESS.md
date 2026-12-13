@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 3: Pre-commit hooks**
+Current step: **Step 4: Unit testing setup**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -13,8 +13,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | ---- | --------------------------------- | ------ | --------------------------------------------------------------------------- | ---------- |
 | 1    | Scaffold the project              | ✅     | chore(app): scaffold expo app with router, strict typescript and src layout | 2026-12-13 |
 | 2    | Linting and formatting            | ✅     | chore(config): add eslint and prettier with boundary rules                  | 2026-12-13 |
-| 3    | Pre-commit hooks                  | 🔍     |                                                                             |            |
-| 4    | Unit testing setup                | ⬜     |                                                                             |            |
+| 3    | Pre-commit hooks                  | ✅     | chore(config): add husky pre-commit hook with lint-staged                   | 2026-12-13 |
+| 4    | Unit testing setup                | 🔍     |                                                                             |            |
 | 5    | Styling system                    | ⬜     |                                                                             |            |
 | 6    | Fonts and root layout             | ⬜     |                                                                             |            |
 | 7    | Development build                 | ⬜     |                                                                             |            |
@@ -73,9 +73,10 @@ Step 22 is blocked until the sticker files are exported from Figma.
 _Add blockers, deviations from the spec, and follow-ups here._
 
 - Step 1: scaffolded on Expo SDK 58 (RN 0.88, TS 6). `react-native-safe-area-context` installed in Step 1 (Expo Router requires it), not Step 5.
-- Before Step 5: confirm NativeWind 4 works with the Reanimated version in SDK 58. `palette.js` needs `allowJs` or a `palette.d.ts`.
+- Before Step 5: confirm NativeWind 4 works with the Reanimated version in SDK 58. (`palette.js` is fine: Expo's base tsconfig already sets `allowJs`.)
 - Before Step 13: `ImageExporter` uses `SkImage`, but Skia is installed in Step 18. Add that interface in Step 25 instead.
 - Before Step 14: check the SDK 58 `expo-file-system` API.
 - Open: should clear all be undoable? FR-7 does not say. Proposed: yes, as one history entry.
 - Step 2: added `react-dom` (matching `react`) to fix an npm peer conflict from Expo Router web tabs; added `eslint-import-resolver-typescript` so import rules resolve `@/`; `no-explicit-any` scoped to TS files; added `.gitattributes` (LF) so `format:check` passes on Windows checkouts. `prettier-plugin-tailwindcss` is left for Step 5.
 - Step 3: lint-staged runs eslint and prettier only; the related-tests command is added in Step 4 with Jest. Hook check (3.4) is left to the developer.
+- Step 4: TS 6 no longer auto-includes `@types/*`, so `tsconfig.json` sets `types: ["jest"]`. RNTL 14 needs `test-renderer` and has async `render`. Jest packages installed with `npm i -D` (`expo install` puts them in `dependencies`). `src/__tests__/smoke.test.tsx` is temporary; remove it when real tests land (Step 10).
