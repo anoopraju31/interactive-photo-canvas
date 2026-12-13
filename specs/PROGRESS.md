@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 8: Navigation skeleton**
+Current step: **Step 9: Domain types and constants**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -18,8 +18,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 5    | Styling system                    | ✅     | chore(config): add nativewind and tailwind design tokens                    | 2026-12-13 |
 | 6    | Fonts and root layout             | ✅     | feat(app): load brand fonts and set up root layout                          | 2026-12-13 |
 | 7    | Development build                 | ✅     | chore(config): add expo dev client and eas development profile              | 2026-12-13 |
-| 8    | Navigation skeleton               | 🔍     |                                                                             |            |
-| 9    | Domain types and constants        | ⬜     |                                                                             |            |
+| 8    | Navigation skeleton               | ✅     | feat(app): add camera and editor route skeleton                             | 2026-12-13 |
+| 9    | Domain types and constants        | 🔍     |                                                                             |            |
 | 10   | Utilities                         | ⬜     |                                                                             |            |
 | 11   | Button components                 | ⬜     |                                                                             |            |
 | 12   | Feedback components               | ⬜     |                                                                             |            |
@@ -84,3 +84,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 6: fonts imported per weight (`@expo-google-fonts/<family>/<weight>`) so only the 5 used faces are bundled. Splash uses named imports (`import/namespace` cannot follow its platform re-exports). On a font load error the app renders with system fonts instead of hanging on the splash. Splash colour and dark `userInterfaceStyle` are left for Step 7 (`app.json`).
 - Step 7: bundle ID `com.anoopraju.interactivephotocanvas` (iOS + Android) is a default; confirm before the first store build, it cannot change after publishing. `supportsTablet: false` (portrait phone app). Splash and root background use `ink-950`. Icons are still the template defaults. The EAS build and on-device run (7.2) are done by the developer. As of Step 8, `eas init` has not been run (no `extra.eas.projectId` in `app.json`).
 - Step 8: placeholder screens have temporary links (camera → editor, editor → back) to exercise navigation; they are replaced in Steps 17 and 26. Stack uses `palette.ink[950]` for `contentStyle` so no white flash between screens.
+- Step 9: values not in the spec, chosen as defaults: brush sizes 4 / 8 / 16 pt (default 8), default pen colour white, sticker pinch scale 0.25–4, selection dash 6/4 with 6 pt padding. `PEN_COLORS` and `BRUSH_SIZES` carry a `label` for accessibility. Sticker `rotation` is in radians. Added shared `Size`, `Point`, `Rect` types to `types/editor.ts` for geometry (Step 10).
