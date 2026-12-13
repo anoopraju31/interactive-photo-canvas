@@ -34,7 +34,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#0E0B1A"
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "scheme": "interactive-photo-canvas",
     "experiments": {

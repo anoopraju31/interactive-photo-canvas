@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 10: Utilities**
+Current step: **Step 11: Button components**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -20,8 +20,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 7    | Development build                 | ✅     | chore(config): add expo dev client and eas development profile              | 2026-12-13 |
 | 8    | Navigation skeleton               | ✅     | feat(app): add camera and editor route skeleton                             | 2026-12-13 |
 | 9    | Domain types and constants        | ✅     | feat(editor): add domain types and editor constants                         | 2026-12-13 |
-| 10   | Utilities                         | 🔍     |                                                                             |            |
-| 11   | Button components                 | ⬜     |                                                                             |            |
+| 10   | Utilities                         | ✅     | feat(editor): add id and geometry utilities with tests                      | 2026-12-13 |
+| 11   | Button components                 | 🔍     |                                                                             |            |
 | 12   | Feedback components               | ⬜     |                                                                             |            |
 | 13   | Service contracts and DI          | ⬜     |                                                                             |            |
 | 14   | Expo service implementations      | ⬜     |                                                                             |            |
@@ -86,3 +86,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 8: placeholder screens have temporary links (camera → editor, editor → back) to exercise navigation; they are replaced in Steps 17 and 26. Stack uses `palette.ink[950]` for `contentStyle` so no white flash between screens.
 - Step 9: values not in the spec, chosen as defaults: brush sizes 4 / 8 / 16 pt (default 8), default pen colour white, sticker pinch scale 0.25–4, selection dash 6/4 with 6 pt padding. `PEN_COLORS` and `BRUSH_SIZES` carry a `label` for accessibility. Sticker `rotation` is in radians. Added shared `Size`, `Point`, `Rect` types to `types/editor.ts` for geometry (Step 10).
 - Step 10: removed the temporary smoke test. `geometry.ts` also has `photoScale`, `rectCenter` and `clamp` (needed for export scaling, sticker placement and pinch limits). Hit-testing is still Step 24.1. `coverage/` is not in `.gitignore` yet.
+- Step 11: added `@expo/vector-icons` (not bundled in SDK 58) using Feather, and `expo-asset` (required by `expo-font` at runtime; its config plugin was added to `app.json`). Buttons are 44 pt tall (`min-h-11`), use `active:scale-[0.97]`, and `Button` has a `loading` state for Export. Small component tests added for press, disabled, loading and accessibility state.
