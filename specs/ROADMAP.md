@@ -2,12 +2,12 @@
 
 The project is delivered in phases. Each phase ships something usable and leaves the codebase ready for the next one. Detailed specs for a phase live in `specs/phases/PHASE-N.md` and are written when that phase starts.
 
-| Phase | Theme | Status |
-|---|---|---|
-| 1 | Core loop: capture → draw → stickers → export / discard | Planned |
-| 2 | Richer editing and sharing | Idea |
-| 3 | Drafts and creative tools | Idea |
-| 4 | Quality, scale and release | Idea |
+| Phase | Theme                                                   | Status  |
+| ----- | ------------------------------------------------------- | ------- |
+| 1     | Core loop: capture → draw → stickers → export / discard | Planned |
+| 2     | Richer editing and sharing                              | Idea    |
+| 3     | Drafts and creative tools                               | Idea    |
+| 4     | Quality, scale and release                              | Idea    |
 
 ---
 
@@ -58,11 +58,11 @@ Spec: [`phases/PHASE-1.md`](phases/PHASE-1.md)
 
 ## How phases extend the codebase
 
-| Future feature | Extension point (no rewrite needed) |
-|---|---|
-| Text, shapes | New `CanvasElement` type + renderer registry entry |
-| Eraser, shape tools | New tool + tool registry entry |
-| Redo | `future` stack in the history slice |
-| Drafts | `persist` middleware; state is already serializable |
+| Future feature           | Extension point (no rewrite needed)                                    |
+| ------------------------ | ---------------------------------------------------------------------- |
+| Text, shapes             | New `CanvasElement` type + renderer registry entry                     |
+| Eraser, shape tools      | New tool + tool registry entry                                         |
+| Redo                     | `future` stack in the history slice                                    |
+| Drafts                   | `persist` middleware; state is already serializable                    |
 | Full-res export, sharing | New `ImageExporter` / sharing service implementing existing interfaces |
-| Swap camera library | Camera code isolated behind the camera screen and services |
+| Swap camera library      | Camera code isolated behind the camera screen and services             |

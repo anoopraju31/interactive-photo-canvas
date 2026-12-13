@@ -26,19 +26,20 @@ Format: [Conventional Commits](https://www.conventionalcommits.org/)
 <type>(<scope>): <short summary in imperative, lowercase, no period>
 ```
 
-| Type | Use for |
-|---|---|
-| `feat` | New user-facing behaviour |
-| `fix` | Bug fix |
-| `chore` | Tooling, config, dependencies |
+| Type       | Use for                              |
+| ---------- | ------------------------------------ |
+| `feat`     | New user-facing behaviour            |
+| `fix`      | Bug fix                              |
+| `chore`    | Tooling, config, dependencies        |
 | `refactor` | Code change without behaviour change |
-| `test` | Adding or changing tests only |
-| `docs` | Documentation only |
-| `style` | Formatting only |
+| `test`     | Adding or changing tests only        |
+| `docs`     | Documentation only                   |
+| `style`    | Formatting only                      |
 
 Scopes: `app`, `camera`, `editor`, `store`, `services`, `ui`, `stickers`, `config`, `deps`, `specs`.
 
 Examples:
+
 ```
 chore(config): add eslint and prettier
 feat(editor): add pen tool with live stroke preview
@@ -47,16 +48,16 @@ test(store): cover history slice undo
 
 ## 4. Naming
 
-| Thing | Convention | Example |
-|---|---|---|
-| Folders | kebab-case | `editor-screen/` |
-| Files | kebab-case | `color-swatches.tsx`, `use-pen-tool.ts` |
-| Components | PascalCase export | `export function ColorSwatches()` |
-| Hooks | `use` + camelCase | `useCanvasLayout` |
-| Types / interfaces | PascalCase, no `I` prefix | `ImageSaver`, `CanvasElement` |
-| Constants | SCREAMING_SNAKE_CASE for fixed values | `PEN_COLORS`, `MAX_STROKE_WIDTH` |
-| Store slices | `create<Name>Slice` | `createHistorySlice` |
-| Tests | `<file>.test.ts(x)` next to the file | `geometry.test.ts` |
+| Thing              | Convention                            | Example                                 |
+| ------------------ | ------------------------------------- | --------------------------------------- |
+| Folders            | kebab-case                            | `editor-screen/`                        |
+| Files              | kebab-case                            | `color-swatches.tsx`, `use-pen-tool.ts` |
+| Components         | PascalCase export                     | `export function ColorSwatches()`       |
+| Hooks              | `use` + camelCase                     | `useCanvasLayout`                       |
+| Types / interfaces | PascalCase, no `I` prefix             | `ImageSaver`, `CanvasElement`           |
+| Constants          | SCREAMING_SNAKE_CASE for fixed values | `PEN_COLORS`, `MAX_STROKE_WIDTH`        |
+| Store slices       | `create<Name>Slice`                   | `createHistorySlice`                    |
+| Tests              | `<file>.test.ts(x)` next to the file  | `geometry.test.ts`                      |
 
 ## 5. TypeScript
 
@@ -124,11 +125,19 @@ module.exports = defineConfig([
       '@typescript-eslint/no-explicit-any': 'error',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'import/no-cycle': 'error',
-      'import/no-restricted-paths': ['error', { zones: [
-        { target: './src/components/ui', from: ['./src/store', './src/services', './src/features', './src/hooks'] },
-        { target: './src/store', from: ['./src/components', './src/services', './src/hooks'] },
-        { target: './src/services', from: ['./src/components', './src/store', './src/hooks'] },
-      ]}],
+      'import/no-restricted-paths': [
+        'error',
+        {
+          zones: [
+            {
+              target: './src/components/ui',
+              from: ['./src/store', './src/services', './src/features', './src/hooks'],
+            },
+            { target: './src/store', from: ['./src/components', './src/services', './src/hooks'] },
+            { target: './src/services', from: ['./src/components', './src/store', './src/hooks'] },
+          ],
+        },
+      ],
     },
   },
 ]);

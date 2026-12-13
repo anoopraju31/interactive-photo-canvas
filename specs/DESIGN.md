@@ -12,44 +12,44 @@ Source of truth: `src/constants/palette.js` (shared by Tailwind and Skia).
 
 ### Brand and accents
 
-| Token | Name | Hex | Text on it |
-|---|---|---|---|
-| `grape` | Grape | `#6C47FF` | White |
-| `bubblegum` | Bubblegum | `#FF4D9D` | Ink 950 |
-| `lime` | Lime | `#C6FF3D` | Ink 950 |
-| `sky` | Sky | `#3DD8FF` | Ink 950 |
+| Token       | Name      | Hex       | Text on it |
+| ----------- | --------- | --------- | ---------- |
+| `grape`     | Grape     | `#6C47FF` | White      |
+| `bubblegum` | Bubblegum | `#FF4D9D` | Ink 950    |
+| `lime`      | Lime      | `#C6FF3D` | Ink 950    |
+| `sky`       | Sky       | `#3DD8FF` | Ink 950    |
 
 ### Status
 
-| Token | Hex | Text on it |
-|---|---|---|
-| `success` | `#2EE59D` | Ink 950 |
-| `sunny` | `#FFC83D` | Ink 950 |
-| `danger` | `#FF5A5F` | Ink 950 |
-| `white` | `#FFFFFF` | Ink 950 |
+| Token     | Hex       | Text on it |
+| --------- | --------- | ---------- |
+| `success` | `#2EE59D` | Ink 950    |
+| `sunny`   | `#FFC83D` | Ink 950    |
+| `danger`  | `#FF5A5F` | Ink 950    |
+| `white`   | `#FFFFFF` | Ink 950    |
 
 ### Ink neutrals (chrome)
 
-| Token | Hex | Use |
-|---|---|---|
-| `ink-950` | `#0E0B1A` | Screen background |
-| `ink-900` | `#17132A` | Toolbar, bottom sheet |
-| `ink-800` | `#221C3B` | Cards, raised surfaces |
-| `ink-700` | `#332B52` | Borders, secondary button outline |
+| Token     | Hex       | Use                                   |
+| --------- | --------- | ------------------------------------- |
+| `ink-950` | `#0E0B1A` | Screen background                     |
+| `ink-900` | `#17132A` | Toolbar, bottom sheet                 |
+| `ink-800` | `#221C3B` | Cards, raised surfaces                |
+| `ink-700` | `#332B52` | Borders, secondary button outline     |
 | `ink-400` | `#8A84A8` | Disabled, placeholder, inactive icons |
-| `ink-200` | `#D9D6E8` | Secondary text |
+| `ink-200` | `#D9D6E8` | Secondary text                        |
 
 ### Roles
 
-| Role | Token |
-|---|---|
-| Primary action (Export, Allow camera, shutter ring) | `grape` |
-| Selection highlight (selected sticker outline) | `bubblegum` |
-| Active state (active tool, selected size) | `lime` |
-| Info, links, tips | `sky` |
-| Success toast | `success` |
-| Destructive (Discard confirm, Delete) | `danger` |
-| Primary / secondary / muted text | `white` / `ink-200` / `ink-400` |
+| Role                                                | Token                           |
+| --------------------------------------------------- | ------------------------------- |
+| Primary action (Export, Allow camera, shutter ring) | `grape`                         |
+| Selection highlight (selected sticker outline)      | `bubblegum`                     |
+| Active state (active tool, selected size)           | `lime`                          |
+| Info, links, tips                                   | `sky`                           |
+| Success toast                                       | `success`                       |
+| Destructive (Discard confirm, Delete)               | `danger`                        |
+| Primary / secondary / muted text                    | `white` / `ink-200` / `ink-400` |
 
 ### Contrast rules
 
@@ -64,37 +64,37 @@ Check against the Figma sticker colours before finalising; if the stickers use a
 
 ## 3. Typography
 
-| Family | Weights | Use |
-|---|---|---|
-| **Bricolage Grotesque** | 600 SemiBold, 800 ExtraBold | Headings, sticker-style labels |
-| **Plus Jakarta Sans** | 400 Regular, 500 Medium, 700 Bold | Body, labels, buttons |
+| Family                  | Weights                           | Use                            |
+| ----------------------- | --------------------------------- | ------------------------------ |
+| **Bricolage Grotesque** | 600 SemiBold, 800 ExtraBold       | Headings, sticker-style labels |
+| **Plus Jakarta Sans**   | 400 Regular, 500 Medium, 700 Bold | Body, labels, buttons          |
 
 Packages: `@expo-google-fonts/bricolage-grotesque`, `@expo-google-fonts/plus-jakarta-sans`.
 
 ### Type scale
 
-| Token | Tailwind classes | Family | Size / line height |
-|---|---|---|---|
-| Display | `font-display text-display` | Bricolage 800 | 32 / 36 |
-| Title | `font-title text-title` | Bricolage 600 | 22 / 28 |
-| Body | `font-body text-body` | Jakarta 400 | 16 / 24 |
-| Body medium | `font-medium text-body` | Jakarta 500 | 16 / 24 |
-| Label (buttons) | `font-bold text-label` | Jakarta 700 | 14 / 20 |
-| Caption | `font-medium text-caption` | Jakarta 500 | 12 / 16 |
+| Token           | Tailwind classes            | Family        | Size / line height |
+| --------------- | --------------------------- | ------------- | ------------------ |
+| Display         | `font-display text-display` | Bricolage 800 | 32 / 36            |
+| Title           | `font-title text-title`     | Bricolage 600 | 22 / 28            |
+| Body            | `font-body text-body`       | Jakarta 400   | 16 / 24            |
+| Body medium     | `font-medium text-body`     | Jakarta 500   | 16 / 24            |
+| Label (buttons) | `font-bold text-label`      | Jakarta 700   | 14 / 20            |
+| Caption         | `font-medium text-caption`  | Jakarta 500   | 12 / 16            |
 
 In React Native, each weight is a separate font family. Switch families, not `fontWeight`.
 
 ## 4. Shape, spacing and elevation
 
-| Token | Value | Use |
-|---|---|---|
-| Radius sm | 8 | Swatch chips, small tags |
-| Radius md | 12 | Cards, canvas frame |
-| Radius lg | 20 | Bottom sheet top corners |
-| Radius full | 999 | Buttons, toolbar pill, swatches |
-| Spacing | Tailwind 4-pt scale (`p-2`, `p-4`, `gap-3`) | |
-| Touch target | ≥ 44 × 44 | All tappable elements |
-| Elevation | None; separate layers with `ink` surface steps | Flat style |
+| Token        | Value                                          | Use                             |
+| ------------ | ---------------------------------------------- | ------------------------------- |
+| Radius sm    | 8                                              | Swatch chips, small tags        |
+| Radius md    | 12                                             | Cards, canvas frame             |
+| Radius lg    | 20                                             | Bottom sheet top corners        |
+| Radius full  | 999                                            | Buttons, toolbar pill, swatches |
+| Spacing      | Tailwind 4-pt scale (`p-2`, `p-4`, `gap-3`)    |                                 |
+| Touch target | ≥ 44 × 44                                      | All tappable elements           |
+| Elevation    | None; separate layers with `ink` surface steps | Flat style                      |
 
 ## 5. Iconography
 
@@ -133,6 +133,7 @@ In React Native, each weight is a separate font family. Switch families, not `fo
 │           ( ◯ )          │   ← Shutter: white fill, grape ring
 └──────────────────────────┘
 ```
+
 Phase 1: back camera only. Flash and flip come in Phase 2.
 
 ### 6.3 Editor
@@ -150,6 +151,7 @@ Phase 1: back camera only. Flash and flip come in Phase 2.
 │ ( ✎   ☺   ⬚   🗑 )      │   ← Toolbar pill: pen, stickers, select, clear
 └──────────────────────────┘
 ```
+
 - Swatches and sizes only show when the pen tool is active.
 - Selected swatch: 2 px white ring with 2 px offset.
 - Active tool icon: `lime`.
@@ -169,6 +171,7 @@ Phase 1: back camera only. Flash and flip come in Phase 2.
 │╰────────────────────────╯│
 └──────────────────────────┘
 ```
+
 Tap a sticker to add it at the canvas centre; the sheet closes and the select tool becomes active.
 
 ### 6.5 Dialogs and feedback
