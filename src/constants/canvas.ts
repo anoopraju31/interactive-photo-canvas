@@ -15,3 +15,6 @@ export const SELECTION_PADDING = 6;
 
 /** JPEG quality for the normalized photo (0–1). High, because it is the base for every edit. */
 export const PHOTO_JPEG_QUALITY = 0.9;
+
+/** Undo steps kept in memory. Older snapshots are dropped. */
+export const MAX_HISTORY = 50;

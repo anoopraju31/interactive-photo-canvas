@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 14: Expo service implementations**
+Current step: **Step 15: Editor store**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -24,8 +24,8 @@ Update this file after every commit: set the status, fill in the commit message 
 | 11   | Button components                 | ✅     | feat(ui): add button and icon button components                             | 2026-12-13 |
 | 12   | Feedback components               | ✅     | feat(ui): add confirm dialog and toast with zustand store                   | 2026-12-13 |
 | 13   | Service contracts and DI          | ✅     | feat(services): add service contracts and services provider                 | 2026-12-13 |
-| 14   | Expo service implementations      | 🔍     |                                                                             |            |
-| 15   | Editor store                      | ⬜     |                                                                             |            |
+| 14   | Expo service implementations      | ✅     | feat(services): add expo image processor, file store and image saver        | 2026-12-13 |
+| 15   | Editor store                      | 🔍     |                                                                             |            |
 | 16   | Camera permission                 | ⬜     |                                                                             |            |
 | 17   | Photo capture                     | ⬜     |                                                                             |            |
 | 18   | Canvas dependencies               | ⬜     |                                                                             |            |
@@ -76,7 +76,7 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Before Step 5: confirm NativeWind 4 works with the Reanimated version in SDK 58. (`palette.js` is fine: Expo's base tsconfig already sets `allowJs`.)
 - Before Step 13: `ImageExporter` uses `SkImage`, but Skia is installed in Step 18. Add that interface in Step 25 instead.
 - Before Step 14: check the SDK 58 `expo-file-system` API.
-- Open: should clear all be undoable? FR-7 does not say. Proposed: yes, as one history entry.
+- Clear all is undoable as one history entry (decided in Step 15; FR-7 did not specify).
 - Step 2: added `react-dom` (matching `react`) to fix an npm peer conflict from Expo Router web tabs; added `eslint-import-resolver-typescript` so import rules resolve `@/`; `no-explicit-any` scoped to TS files; added `.gitattributes` (LF) so `format:check` passes on Windows checkouts. `prettier-plugin-tailwindcss` is left for Step 5.
 - Step 3: lint-staged runs eslint and prettier only; the related-tests command is added in Step 4 with Jest. Hook check (3.4) is left to the developer.
 - Step 4: TS 6 no longer auto-includes `@types/*`, so `tsconfig.json` sets `types: ["jest"]`. RNTL 14 needs `test-renderer` and has async `render`. Jest packages installed with `npm i -D` (`expo install` puts them in `dependencies`). `src/__tests__/smoke.test.tsx` is temporary; remove it when real tests land (Step 10).
@@ -90,3 +90,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 12: `ui/` cannot read stores, so `ui/toast.tsx` is presentational and a new `components/shared/toast-host.tsx` reads `store/toast`, runs the 2.5 s auto-hide and is mounted in `_layout.tsx`. Toast types live in `types/toast.ts`. A newer toast replaces the current one; `hide(id)` ignores stale ids. The toast animates with RN `Animated`, not Reanimated, because Reanimated 4.7 fails to load under Jest. **Step 18 must fix this**: with Jest, `initializers.native.ts` calls `setCSSEventHandler` on the JS fallback module, which throws even through `react-native-reanimated/mock`. `jest.setup.ts` now mocks `react-native-safe-area-context`.
 - Step 13: `ImageExporter` left out of `Services` until Step 25 (needs Skia `SkImage`). `services/index.ts` (composition root) exists now with placeholder implementations that throw `ServiceError('not-implemented')`, so the provider can be mounted; Step 14 swaps in the Expo ones. Typed errors: `ServiceError` + `isServiceError` in `services/errors.ts`, codes in `types/services.ts`. `ServicesContext` lives in `hooks/use-services.ts` (hooks must not import components). Mock factory: `services/__mocks__/create-mock-services.ts`.
 - Step 14: SDK 58 APIs: `ImageManipulator.manipulate(uri, { maxWidth, maxHeight })` (downsamples while decoding) + `renderAsync`/`saveAsync`; expo-file-system `File`/`Paths.cache`; expo-media-library new API (`requestPermissionsAsync(true, ['photo'])`, `Asset.create`) because the old functions throw at runtime in SDK 58. Normalized photo is JPEG at `PHOTO_JPEG_QUALITY` 0.9. `normalize` does not delete the original capture; the capture hook (Step 17) should remove it with `fileStore.remove`. EXIF orientation is assumed to be baked in by the manipulator: verify on device in Step 17. Jest `testTimeout` raised to 15 s (coverage runs timed out). **Follow-up (before store release):** the media-library plugin adds `READ_MEDIA_IMAGES` and `READ/WRITE_EXTERNAL_STORAGE` on Android; write-only saving may not need them, and Play restricts `READ_MEDIA_IMAGES`. Test on device, then consider `android.blockedPermissions`.
+- Step 15: history rule: discrete actions (`addElement`, `removeElement`, `clearElements`) call `pushHistory()` themselves; `updateElement` does not, so gestures call `pushHistory()` once at start. `removeElement`/`clearElements`/`undo`/`setTool` keep the selection valid (cleared if its element is gone; tool switch clears it). History capped at `MAX_HISTORY` 50. Slice and store types in `store/editor/types.ts`; `test-helpers.ts` has fixtures and `resetEditorStore`. Devtools enabled in dev and no-ops without the Redux DevTools extension. Selectors: `selectCanUndo`, `selectHasEdits`, `selectSelectedElement`.
