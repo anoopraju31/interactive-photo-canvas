@@ -5,16 +5,38 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { useCanvasLayout } from '@/hooks/use-canvas-layout';
 import { useEditorStore } from '@/store/editor';
+import { selectCanUndo } from '@/store/editor/selectors';
 
+import { BrushSizes } from './brush-sizes';
+import { ColorSwatches } from './color-swatches';
 import { EditorCanvas } from './editor-canvas';
+import { EditorTopBar } from './editor-top-bar';
+import { Toolbar } from './toolbar';
 
 export function EditorScreen() {
-  const { photo, elements, selectedId, activeTool } = useEditorStore(
+  const {
+    photo,
+    elements,
+    selectedId,
+    activeTool,
+    color,
+    strokeWidth,
+    canUndo,
+    setColor,
+    setStrokeWidth,
+    undo,
+  } = useEditorStore(
     useShallow((s) => ({
       photo: s.photo,
       elements: s.elements,
       selectedId: s.selectedId,
       activeTool: s.activeTool,
+      color: s.color,
+      strokeWidth: s.strokeWidth,
+      canUndo: selectCanUndo(s),
+      setColor: s.setColor,
+      setStrokeWidth: s.setStrokeWidth,
+      undo: s.undo,
     })),
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
@@ -26,8 +48,8 @@ export function EditorScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-ink-950">
-      {/* Top bar and toolbar arrive in Step 21. */}
-      <View className="flex-1 items-center justify-center p-4" onLayout={onLayout}>
+      <EditorTopBar canUndo={canUndo} onUndo={undo} />
+      <View className="flex-1 items-center justify-center px-4 py-2" onLayout={onLayout}>
         {canvasSize ? (
           <EditorCanvas
             photoUri={photo.uri}
@@ -37,6 +59,19 @@ export function EditorScreen() {
             activeTool={activeTool}
           />
         ) : null}
+      </View>
+      <View className="gap-2 pb-2">
+        {/* Fixed height so the canvas does not jump when the pen controls hide.
+            Narrow padding: 8 × 44 pt targets must fit a 375 pt wide phone. */}
+        <View className="h-11 flex-row items-center justify-between px-2">
+          {activeTool === 'pen' ? (
+            <>
+              <ColorSwatches value={color} onChange={setColor} />
+              <BrushSizes value={strokeWidth} onChange={setStrokeWidth} />
+            </>
+          ) : null}
+        </View>
+        <Toolbar />
       </View>
     </SafeAreaView>
   );
