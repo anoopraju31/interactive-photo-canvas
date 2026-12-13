@@ -1,8 +1,10 @@
-import { Canvas, Image, useImage } from '@shopify/react-native-skia';
+import { Canvas, Image, useImage, type SkImage } from '@shopify/react-native-skia';
 import { View } from 'react-native';
+import { GestureDetector } from 'react-native-gesture-handler';
 
 import { CanvasElementView } from '@/features/editor/renderers';
-import type { CanvasElement, Size } from '@/types/editor';
+import { tools, type Tool } from '@/features/editor/tools';
+import type { CanvasElement, Size, ToolId } from '@/types/editor';
 
 export type EditorCanvasProps = {
   photoUri: string;
@@ -10,13 +12,20 @@ export type EditorCanvasProps = {
   size: Size;
   elements: CanvasElement[];
   selectedId: string | null;
+  activeTool: ToolId;
 };
 
 /**
- * The editing surface (ARCHITECTURE.md §9): photo, then elements in draw order.
- * Later steps add the live stroke and the selection outline as further layers.
+ * The editing surface (ARCHITECTURE.md §9): photo, elements in draw order, then the active tool's
+ * overlay (e.g. the live stroke). Input goes to the active tool's gesture only.
  */
-export function EditorCanvas({ photoUri, size, elements, selectedId }: EditorCanvasProps) {
+export function EditorCanvas({
+  photoUri,
+  size,
+  elements,
+  selectedId,
+  activeTool,
+}: EditorCanvasProps) {
   const image = useImage(photoUri, (error) => console.warn('Could not load photo', error));
 
   return (
@@ -27,6 +36,32 @@ export function EditorCanvas({ photoUri, size, elements, selectedId }: EditorCan
       accessibilityRole="image"
       accessibilityLabel="Photo being edited"
     >
+      {/* Keyed by tool: switching tools remounts the surface, so each tool can use its own hooks. */}
+      <ToolSurface
+        key={activeTool}
+        tool={tools[activeTool]}
+        size={size}
+        image={image}
+        elements={elements}
+        selectedId={selectedId}
+      />
+    </View>
+  );
+}
+
+type ToolSurfaceProps = {
+  tool: Tool;
+  size: Size;
+  image: SkImage | null;
+  elements: CanvasElement[];
+  selectedId: string | null;
+};
+
+function ToolSurface({ tool, size, image, elements, selectedId }: ToolSurfaceProps) {
+  const { gesture, overlay } = tool.useTool({ canvasSize: size });
+
+  return (
+    <GestureDetector gesture={gesture}>
       <Canvas style={{ width: size.width, height: size.height }} testID="editor-canvas">
         {image ? (
           <Image image={image} x={0} y={0} width={size.width} height={size.height} fit="contain" />
@@ -38,7 +73,8 @@ export function EditorCanvas({ photoUri, size, elements, selectedId }: EditorCan
             isSelected={element.id === selectedId}
           />
         ))}
+        {overlay}
       </Canvas>
-    </View>
+    </GestureDetector>
   );
 }

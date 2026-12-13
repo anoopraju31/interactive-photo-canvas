@@ -1,15 +1,16 @@
 import type { CanvasElement } from '@/types/editor';
 
+import { StrokeRenderer } from './stroke-renderer';
 import type { ElementRenderer, ElementRendererProps, RendererRegistry } from './types';
 
-/** Placeholder until the real renderer is added (strokes: Step 20, stickers: Step 23). */
+/** Placeholder until the sticker renderer is added in Step 23. */
 function NotYetRendered() {
   return null;
 }
 
 /** Registry: element.type → renderer. Add a new element type by adding a renderer here. */
 export const renderers: RendererRegistry = {
-  stroke: NotYetRendered,
+  stroke: StrokeRenderer,
   sticker: NotYetRendered,
 };
 

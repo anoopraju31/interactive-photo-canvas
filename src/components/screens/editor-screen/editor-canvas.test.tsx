@@ -3,6 +3,7 @@
  */
 import { render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { renderers } from '@/features/editor/renderers';
 import { makeSticker, makeStroke } from '@/store/editor/test-helpers';
@@ -25,12 +26,15 @@ describe('EditorCanvas', () => {
 
   it('renders at the given size with every element in order', async () => {
     await render(
-      <EditorCanvas
-        photoUri="file:///photo.jpg"
-        size={{ width: 390, height: 520 }}
-        elements={[makeStroke('first'), makeSticker('second')]}
-        selectedId={null}
-      />,
+      <GestureHandlerRootView>
+        <EditorCanvas
+          photoUri="file:///photo.jpg"
+          size={{ width: 390, height: 520 }}
+          elements={[makeStroke('first'), makeSticker('second')]}
+          selectedId={null}
+          activeTool="pen"
+        />
+      </GestureHandlerRootView>,
     );
 
     expect(screen.getByRole('image', { name: 'Photo being edited' })).toBeOnTheScreen();

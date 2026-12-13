@@ -9,8 +9,13 @@ import { useEditorStore } from '@/store/editor';
 import { EditorCanvas } from './editor-canvas';
 
 export function EditorScreen() {
-  const { photo, elements, selectedId } = useEditorStore(
-    useShallow((s) => ({ photo: s.photo, elements: s.elements, selectedId: s.selectedId })),
+  const { photo, elements, selectedId, activeTool } = useEditorStore(
+    useShallow((s) => ({
+      photo: s.photo,
+      elements: s.elements,
+      selectedId: s.selectedId,
+      activeTool: s.activeTool,
+    })),
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
 
@@ -29,6 +34,7 @@ export function EditorScreen() {
             size={canvasSize}
             elements={elements}
             selectedId={selectedId}
+            activeTool={activeTool}
           />
         ) : null}
       </View>
