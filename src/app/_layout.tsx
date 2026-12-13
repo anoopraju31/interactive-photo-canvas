@@ -12,6 +12,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { palette } from '@/constants/palette';
+
 // Keep the splash screen up until the fonts are ready.
 preventAutoHideAsync();
 
@@ -44,7 +46,13 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      <Stack />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: palette.ink[950] },
+          animation: 'slide_from_right',
+        }}
+      />
     </SafeAreaProvider>
   );
 }

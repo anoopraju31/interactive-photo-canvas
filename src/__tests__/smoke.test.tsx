@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react-native';
 
-import Index from '@/app/index';
+import { CameraScreen } from '@/components/screens/camera-screen';
 
-// Smoke test for the Jest + RNTL setup. Replace once real tests exist.
+// Smoke test for the Jest + RNTL setup. Remove once real tests exist (Step 10).
 describe('test setup', () => {
-  it('renders a component through the @/ alias', async () => {
-    await render(<Index />);
+  it('renders a screen through the @/ alias', async () => {
+    await render(<CameraScreen />);
 
-    expect(screen.getByText('Interactive Photo Canvas')).toBeOnTheScreen();
+    expect(screen.getByText('Camera')).toBeOnTheScreen();
   });
 });
