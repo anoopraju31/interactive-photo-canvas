@@ -1,11 +1,15 @@
+/** How a sticker asset is drawn: SVG via Skia's SVG renderer, PNG as an image. */
+export type StickerFormat = 'svg' | 'png';
+
 /** A sticker in the library (`constants/stickers.ts`). */
 export type StickerDefinition = {
   id: string;
-  /** Accessible name, e.g. "Done". */
+  /** Accessible name, e.g. "Great idea". */
   label: string;
-  /** Bundled asset, from `require('@/assets/stickers/...')`. */
+  format: StickerFormat;
+  /** Bundled asset, from `require('../assets/stickers/...')`. */
   source: number;
-  /** Natural size of the asset in pixels, used to keep the aspect ratio. */
+  /** Natural size (SVG viewBox or PNG pixels), used to keep the aspect ratio. */
   width: number;
   height: number;
 };

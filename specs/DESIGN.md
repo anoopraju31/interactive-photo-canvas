@@ -166,7 +166,7 @@ Phase 1: back camera only. Flash and flip come in Phase 2.
 │ └──────────────────────┘ │
 │╭────────────────────────╮│
 ││       Stickers         ││   ← Bottom sheet, ink-900, radius lg
-││ [Done] [WIP] [Blocked] ││
+││ [Idea] [Star] [ +1 ]   ││
 ││ [ ... ] [ ... ] [ ... ]││   ← 3-column grid
 │╰────────────────────────╯│
 └──────────────────────────┘
@@ -218,6 +218,11 @@ Permission → Camera → Editor ⇄ Sticker sheet
 ## 11. Stickers
 
 - Source: [Project Status Stickers (Figma)](https://www.figma.com/design/Ul8AkOtTiNQa6uHNumE0xI/Project-Status-Stickers)
-- Export each sticker as PNG @2x and @3x (or SVG if it renders correctly in Skia).
-- Record each sticker's id, label, and natural width/height in `constants/stickers.ts`.
+- Format: **SVG**, drawn with Skia's SVG renderer, so stickers stay sharp at any pinch scale.
+- Figma export settings: **Outline text** on, **Include "id" attribute** off, no effects (drop shadows, blurs), transparent background, trimmed tightly.
+- Allowed SVG features: paths, groups, rects, clip paths, fills, strokes, opacity. Not allowed: `<text>`, filters, masks, CSS, blend modes, embedded images. `constants/stickers.test.ts` checks this.
+- Fallback: a sticker that needs effects can be a transparent **PNG** (~1024 px long edge) with `format: 'png'`.
+- File names are kebab-case ids in `src/assets/stickers/` (e.g. `great-idea.svg`).
+- Record each sticker's id, label, format, and natural width/height (SVG viewBox) in `constants/stickers.ts`.
+- Phase 1 library: Great idea, Super star, Plus one, Yes, Yeah, Wow, High alert, Thumbs down.
 - Default placement size: 40% of canvas width, keeping aspect ratio.

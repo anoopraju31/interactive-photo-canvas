@@ -1,7 +1,7 @@
 # Progress
 
 Current phase: **Phase 1** ([spec](phases/PHASE-1.md))
-Current step: **Step 21: Drawing controls**
+Current step: **Step 22: Sticker assets**
 
 Status legend: ⬜ Not started · 🟡 In progress · 🔍 In review · ✅ Done (committed) · ⏸ Blocked
 
@@ -31,15 +31,13 @@ Update this file after every commit: set the status, fill in the commit message 
 | 18   | Canvas dependencies               | ✅     | chore(deps): add skia and gesture handler with jest support                     | 2026-12-13 |
 | 19   | Photo on the canvas               | ✅     | feat(editor): render captured photo on a skia canvas with renderer registry     | 2026-12-13 |
 | 20   | Pen tool                          | ✅     | feat(editor): add pen tool with live stroke preview                             | 2026-12-13 |
-| 21   | Drawing controls                  | 🔍     |                                                                                 |            |
-| 22   | Sticker assets                    | ⏸      |                                                                                 |            |
+| 21   | Drawing controls                  | ✅     | feat(editor): add colour swatches, brush sizes, toolbar and top bar             | 2026-12-13 |
+| 22   | Sticker assets                    | 🔍     |                                                                                 |            |
 | 23   | Sticker sheet and placement       | ⬜     |                                                                                 |            |
 | 24   | Select tool                       | ⬜     |                                                                                 |            |
 | 25   | Export                            | ⬜     |                                                                                 |            |
 | 26   | Discard and unsaved-changes guard | ⬜     |                                                                                 |            |
 | 27   | Polish and documentation          | ⬜     |                                                                                 |            |
-
-Step 22 is blocked until the sticker files are exported from Figma.
 
 ## Acceptance criteria
 
@@ -97,3 +95,4 @@ _Add blockers, deviations from the spec, and follow-ups here._
 - Step 19: the Skia canvas is sized to the photo (largest photo-shaped rect that fits, centred, rounded `md`) instead of filling the area with a letterboxed photo. Canvas space = photo display space, strokes cannot fall outside the photo, and a snapshot is exactly photo + edits (simplifies Step 25). The renderer registry keeps the strict mapped type from day one with `null`-rendering placeholders for `stroke` and `sticker` (replaced in Steps 20 and 23); `CanvasElementView` dispatches by `type`. `features/editor/renderers/index.tsx` is `.tsx` (it renders JSX). Editor redirects to the camera if there is no photo. In Jest, NativeWind drops inline `style` on views that also have `className`, so assert sizes on non-className elements.
 - Step 20: Gesture Handler 3 hook API (`usePanGesture`; the `Gesture.Pan()` builder is legacy in v3); callbacks are auto-workletized. The live stroke is an SVG string in a shared value (`.get()`/`.set()`, required by the React Compiler lint) parsed by a derived value each move; on release the same string becomes `svgPath` (no SkPath → string conversion). Points are clamped to the canvas; coordinates rounded to 0.1. Tool contract extended: `useTool(ctx)` returns `{ gesture, overlay? }` (overlay = Skia nodes above elements, e.g. live stroke) instead of only a gesture. The canvas keys its tool surface by `activeTool`, so switching tools remounts it and hook order stays stable. `ToolGesture = PanGesture | ComposedGesture`; `sticker`/`select` use a disabled pan placeholder until Steps 23/24. Pure helpers `buildStroke`/`clampToCanvas` in `tools/stroke.ts`. **Check on device:** a tap without movement may not activate the pan, so tap-to-dot may not draw.
 - Step 21: undo is in the top bar (DESIGN.md wireframe) rather than the toolbar (spec 21.3), and it works now. Discard and Export render disabled until Steps 26 and 25 pass handlers. The Stickers tool button is disabled until Step 23. Clear all confirm: "Clear everything?" / "This removes all drawings and stickers. You can undo it." / Cancel · Clear (danger); disabled on an empty canvas. Swatches and sizes are radio groups for screen readers; the pen row has a fixed height (canvas does not jump when it hides) and 8 pt side padding so 8 × 44 pt targets fit a 375 pt wide phone.
+- Step 22: 8 SVG stickers from Figma (120 pt wide viewBoxes; only paths, groups, rects, clip paths, fills, strokes and opacity). `StickerDefinition` gained `format: 'svg' | 'png'` so a sticker that needs effects can fall back to PNG. Manifest order puts positive stickers first. `constants/stickers.test.ts` checks every file is listed, sizes match each viewBox, and no unsupported SVG features are used. DESIGN.md §11 updated (SVG, export settings, allowed features) and the §6.4 wireframe labels. SVG drawing can only be checked on device (Skia's Jest environment cannot draw SVG).
