@@ -71,6 +71,7 @@ function ToolSurface({ tool, size, image, elements, selectedId }: ToolSurfacePro
             key={element.id}
             element={element}
             isSelected={element.id === selectedId}
+            canvasSize={size}
           />
         ))}
         {overlay}

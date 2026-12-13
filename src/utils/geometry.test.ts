@@ -5,6 +5,7 @@ import {
   photoScale,
   photoToCanvas,
   rectCenter,
+  stickerRect,
 } from './geometry';
 
 describe('fitContain', () => {
@@ -107,5 +108,29 @@ describe('clamp', () => {
     [11, 0, 10, 10],
   ])('clamp(%d, %d, %d) = %d', (value, min, max, expected) => {
     expect(clamp(value, min, max)).toBe(expected);
+  });
+});
+
+describe('stickerRect', () => {
+  it('centres the sticker at 40% of the canvas width at scale 1, keeping the aspect ratio', () => {
+    expect(stickerRect({ x: 200, y: 300, scale: 1 }, { width: 120, height: 60 }, 400)).toEqual({
+      x: 120,
+      y: 260,
+      width: 160,
+      height: 80,
+    });
+  });
+
+  it('scales around the centre', () => {
+    expect(stickerRect({ x: 200, y: 300, scale: 2 }, { width: 100, height: 100 }, 400)).toEqual({
+      x: 40,
+      y: 140,
+      width: 320,
+      height: 320,
+    });
+  });
+
+  it('has no height for an empty natural size', () => {
+    expect(stickerRect({ x: 0, y: 0, scale: 1 }, { width: 0, height: 0 }, 400).height).toBe(0);
   });
 });

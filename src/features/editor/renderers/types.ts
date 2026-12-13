@@ -1,10 +1,12 @@
 import type { ComponentType } from 'react';
 
-import type { CanvasElement, CanvasElementOfType, CanvasElementType } from '@/types/editor';
+import type { CanvasElement, CanvasElementOfType, CanvasElementType, Size } from '@/types/editor';
 
 export type ElementRendererProps<T extends CanvasElement> = {
   element: T;
   isSelected: boolean;
+  /** Canvas size in points, for elements sized relative to the canvas (stickers). */
+  canvasSize: Size;
 };
 
 /** Draws one canvas element as Skia nodes. Must render inside a Skia `<Canvas>`. */

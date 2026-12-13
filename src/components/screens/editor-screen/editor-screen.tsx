@@ -1,8 +1,10 @@
 import { Redirect } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 
+import { placeSticker } from '@/features/editor/tools/sticker';
 import { useCanvasLayout } from '@/hooks/use-canvas-layout';
 import { useEditorStore } from '@/store/editor';
 import { selectCanUndo } from '@/store/editor/selectors';
@@ -11,6 +13,7 @@ import { BrushSizes } from './brush-sizes';
 import { ColorSwatches } from './color-swatches';
 import { EditorCanvas } from './editor-canvas';
 import { EditorTopBar } from './editor-top-bar';
+import { StickerSheet } from './sticker-sheet';
 import { Toolbar } from './toolbar';
 
 export function EditorScreen() {
@@ -40,6 +43,7 @@ export function EditorScreen() {
     })),
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
+  const [stickersOpen, setStickersOpen] = useState(false);
 
   // No photo (e.g. the app was restored on this route): start again from the camera.
   if (!photo) {
@@ -71,8 +75,16 @@ export function EditorScreen() {
             </>
           ) : null}
         </View>
-        <Toolbar />
+        <Toolbar onOpenStickers={() => setStickersOpen(true)} stickersOpen={stickersOpen} />
       </View>
+      <StickerSheet
+        visible={stickersOpen}
+        onClose={() => setStickersOpen(false)}
+        onPick={(stickerId) => {
+          setStickersOpen(false);
+          if (canvasSize) placeSticker(stickerId, canvasSize);
+        }}
+      />
     </SafeAreaView>
   );
 }

@@ -7,6 +7,8 @@ import type { CanvasElement } from '@/types/editor';
 import { CanvasElementView, renderers } from './index';
 import type { ElementRendererProps } from './types';
 
+const SIZE = { width: 300, height: 400 };
+
 describe('renderer registry', () => {
   const original = { ...renderers };
 
@@ -30,8 +32,8 @@ describe('renderer registry', () => {
   it('draws each element with the renderer for its type', async () => {
     await render(
       <>
-        <CanvasElementView element={makeStroke('a')} isSelected={false} />
-        <CanvasElementView element={makeSticker('b')} isSelected />
+        <CanvasElementView element={makeStroke('a')} isSelected={false} canvasSize={SIZE} />
+        <CanvasElementView element={makeSticker('b')} isSelected canvasSize={SIZE} />
       </>,
     );
 

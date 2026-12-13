@@ -24,7 +24,7 @@ export function makeSticker(id: string, overrides: Partial<StickerElement> = {})
     id,
     type: 'sticker',
     createdAt: 0,
-    stickerId: 'done',
+    stickerId: 'great-idea',
     x: 100,
     y: 100,
     scale: 1,

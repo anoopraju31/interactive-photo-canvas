@@ -11,7 +11,7 @@ describe('Toolbar', () => {
   beforeEach(resetEditorStore);
 
   it('marks the active tool and switches tools', async () => {
-    await render(<Toolbar />);
+    await render(<Toolbar onOpenStickers={jest.fn()} stickersOpen={false} />);
 
     expect(screen.getByRole('button', { name: 'Pen' })).toBeSelected();
 
@@ -21,21 +21,31 @@ describe('Toolbar', () => {
     expect(screen.getByRole('button', { name: 'Select' })).toBeSelected();
   });
 
-  it('keeps stickers disabled until the sticker sheet exists', async () => {
-    await render(<Toolbar />);
+  it('opens the sticker sheet from the Stickers button', async () => {
+    const onOpenStickers = jest.fn();
+    await render(<Toolbar onOpenStickers={onOpenStickers} stickersOpen={false} />);
 
-    expect(screen.getByRole('button', { name: 'Stickers' })).toBeDisabled();
+    await userEvent.press(screen.getByRole('button', { name: 'Stickers' }));
+
+    expect(onOpenStickers).toHaveBeenCalled();
+  });
+
+  it('shows Stickers as active while the sheet is open', async () => {
+    await render(<Toolbar onOpenStickers={jest.fn()} stickersOpen />);
+
+    expect(screen.getByRole('button', { name: 'Stickers' })).toBeSelected();
+    expect(screen.getByRole('button', { name: 'Pen' })).not.toBeSelected();
   });
 
   it('disables clear all on an empty canvas', async () => {
-    await render(<Toolbar />);
+    await render(<Toolbar onOpenStickers={jest.fn()} stickersOpen={false} />);
 
     expect(screen.getByRole('button', { name: 'Clear all' })).toBeDisabled();
   });
 
   it('clears everything after confirming', async () => {
     state().addElement(makeStroke('a'));
-    await render(<Toolbar />);
+    await render(<Toolbar onOpenStickers={jest.fn()} stickersOpen={false} />);
 
     await userEvent.press(screen.getByRole('button', { name: 'Clear all' }));
     expect(screen.getByText('Clear everything?')).toBeOnTheScreen();
@@ -48,7 +58,7 @@ describe('Toolbar', () => {
 
   it('keeps the elements when cancelled', async () => {
     state().addElement(makeStroke('a'));
-    await render(<Toolbar />);
+    await render(<Toolbar onOpenStickers={jest.fn()} stickersOpen={false} />);
 
     await userEvent.press(screen.getByRole('button', { name: 'Clear all' }));
     await userEvent.press(screen.getByText('Cancel'));

@@ -1,3 +1,4 @@
+import { STICKER_DEFAULT_WIDTH_RATIO } from '@/constants/canvas';
 import type { Point, Rect, Size } from '@/types/editor';
 
 /**
@@ -56,4 +57,18 @@ export function rectCenter(rect: Rect): Point {
 /** Restricts `value` to the range `[min, max]`. */
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Where a sticker is drawn. `center` and `scale` come from the element; `scale` 1 is the default
+ * placement size, STICKER_DEFAULT_WIDTH_RATIO of the canvas width. `natural` sets the aspect ratio.
+ */
+export function stickerRect(
+  { x, y, scale }: Point & { scale: number },
+  natural: Size,
+  canvasWidth: number,
+): Rect {
+  const width = canvasWidth * STICKER_DEFAULT_WIDTH_RATIO * scale;
+  const height = natural.width > 0 ? (width * natural.height) / natural.width : 0;
+  return { x: x - width / 2, y: y - height / 2, width, height };
 }
