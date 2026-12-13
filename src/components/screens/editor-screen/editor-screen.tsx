@@ -1,16 +1,36 @@
-import { Link } from 'expo-router';
-import { Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useShallow } from 'zustand/react/shallow';
 
-// Placeholder. Canvas, toolbar and top bar arrive in Steps 19–21.
+import { useCanvasLayout } from '@/hooks/use-canvas-layout';
+import { useEditorStore } from '@/store/editor';
+
+import { EditorCanvas } from './editor-canvas';
+
 export function EditorScreen() {
+  const { photo, elements, selectedId } = useEditorStore(
+    useShallow((s) => ({ photo: s.photo, elements: s.elements, selectedId: s.selectedId })),
+  );
+  const { onLayout, canvasSize } = useCanvasLayout(photo);
+
+  // No photo (e.g. the app was restored on this route): start again from the camera.
+  if (!photo) {
+    return <Redirect href="/" />;
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-ink-950">
-      <View className="flex-1 items-center justify-center gap-4 px-6">
-        <Text className="font-display text-display text-white">Editor</Text>
-        <Link href="/" dismissTo className="font-bold text-label text-lime">
-          Back to camera
-        </Link>
+      {/* Top bar and toolbar arrive in Step 21. */}
+      <View className="flex-1 items-center justify-center p-4" onLayout={onLayout}>
+        {canvasSize ? (
+          <EditorCanvas
+            photoUri={photo.uri}
+            size={canvasSize}
+            elements={elements}
+            selectedId={selectedId}
+          />
+        ) : null}
       </View>
     </SafeAreaView>
   );
