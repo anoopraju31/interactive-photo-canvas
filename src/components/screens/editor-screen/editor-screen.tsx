@@ -4,11 +4,14 @@ import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useShallow } from 'zustand/react/shallow';
 
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { placeSticker } from '@/features/editor/tools/sticker';
 import { useCanvasLayout } from '@/hooks/use-canvas-layout';
+import { useDiscard } from '@/hooks/use-discard';
 import { useExportImage } from '@/hooks/use-export-image';
+import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { useEditorStore } from '@/store/editor';
-import { selectCanUndo } from '@/store/editor/selectors';
+import { selectCanUndo, selectHasEdits } from '@/store/editor/selectors';
 
 import { BrushSizes } from './brush-sizes';
 import { ColorSwatches } from './color-swatches';
@@ -26,6 +29,7 @@ export function EditorScreen() {
     color,
     strokeWidth,
     canUndo,
+    hasEdits,
     setColor,
     setStrokeWidth,
     undo,
@@ -39,6 +43,7 @@ export function EditorScreen() {
       color: s.color,
       strokeWidth: s.strokeWidth,
       canUndo: selectCanUndo(s),
+      hasEdits: selectHasEdits(s),
       setColor: s.setColor,
       setStrokeWidth: s.setStrokeWidth,
       undo: s.undo,
@@ -47,7 +52,9 @@ export function EditorScreen() {
   );
   const { onLayout, canvasSize } = useCanvasLayout(photo);
   const [stickersOpen, setStickersOpen] = useState(false);
-  const { exportImage, isExporting } = useExportImage(canvasSize);
+  const guard = useUnsavedChangesGuard(hasEdits);
+  const discard = useDiscard(guard.allowLeave);
+  const { exportImage, isExporting } = useExportImage(canvasSize, guard.allowLeave);
 
   // No photo (e.g. the app was restored on this route): start again from the camera.
   if (!photo) {
@@ -59,6 +66,7 @@ export function EditorScreen() {
       <EditorTopBar
         canUndo={canUndo}
         onUndo={undo}
+        onDiscard={discard.requestDiscard}
         onExport={canvasSize ? exportImage : undefined}
         isExporting={isExporting}
       />
@@ -94,6 +102,17 @@ export function EditorScreen() {
           setStickersOpen(false);
           if (canvasSize) placeSticker(stickerId, canvasSize);
         }}
+      />
+      {/* One dialog for the Discard button and for back / swipe with unsaved edits. */}
+      <ConfirmDialog
+        visible={discard.isConfirming || guard.isAsking}
+        title="Discard this photo?"
+        message="Your drawing and stickers will be lost."
+        cancelLabel="Keep editing"
+        confirmLabel="Discard"
+        confirmVariant="danger"
+        onConfirm={discard.isConfirming ? discard.confirm : guard.confirm}
+        onCancel={discard.isConfirming ? discard.cancel : guard.cancel}
       />
     </SafeAreaView>
   );

@@ -1,4 +1,4 @@
-import { Group, Image, Skia, drawAsImage, type SkImage } from '@shopify/react-native-skia';
+import { Group, Image, Skia, drawAsPicture, type SkImage } from '@shopify/react-native-skia';
 
 import { getSticker } from '@/constants/stickers';
 import { CanvasElementView } from '@/features/editor/renderers';
@@ -44,7 +44,7 @@ export async function renderEditedPhoto({
     height: Math.round(canvasSize.height * scale),
   };
 
-  const snapshot = await drawAsImage(
+  const picture = await drawAsPicture(
     <Group transform={[{ scale }]}>
       <Image
         image={image}
@@ -63,8 +63,14 @@ export async function renderEditedPhoto({
         />
       ))}
     </Group>,
-    size,
+    Skia.XYWHRect(0, 0, size.width, size.height),
   );
-  if (!snapshot) throw new Error('Could not draw the edited photo');
-  return snapshot;
+
+  // A CPU surface, not `drawAsImage`'s GPU one: GPU surfaces may not be available on the JS
+  // thread on a device, and a CPU-backed image can always be encoded to PNG.
+  const surface = Skia.Surface.Make(size.width, size.height);
+  if (!surface) throw new Error(`Could not create a ${size.width}×${size.height} surface`);
+  surface.getCanvas().drawPicture(picture);
+  surface.flush();
+  return surface.makeImageSnapshot();
 }

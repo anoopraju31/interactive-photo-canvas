@@ -17,7 +17,7 @@ describe('expoImageSaver.requestPermission', () => {
     >);
 
     await expect(expoImageSaver.requestPermission()).resolves.toBe(true);
-    expect(requestPermissions).toHaveBeenCalledWith(true, ['photo']);
+    expect(requestPermissions).toHaveBeenCalledWith(true);
   });
 
   it('returns false when access is denied', async () => {

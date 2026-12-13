@@ -35,8 +35,9 @@ async function setup() {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <ServicesProvider services={services}>{children}</ServicesProvider>
   );
-  const { result } = await renderHook(() => useExportImage(CANVAS), { wrapper });
-  return { services, result };
+  const allowLeave = jest.fn();
+  const { result } = await renderHook(() => useExportImage(CANVAS, allowLeave), { wrapper });
+  return { services, result, allowLeave };
 }
 
 const toast = () => useToastStore.getState().toast;
@@ -52,10 +53,11 @@ describe('useExportImage', () => {
   });
 
   it('renders, saves to the gallery, confirms and returns to the camera', async () => {
-    const { services, result } = await setup();
+    const { services, result, allowLeave } = await setup();
 
     await act(() => result.current.exportImage());
 
+    expect(allowLeave).toHaveBeenCalled();
     expect(mockRender).toHaveBeenCalledWith(
       expect.objectContaining({ photo: PHOTO, elements: [makeSticker('a')], canvasSize: CANVAS }),
     );
@@ -79,13 +81,14 @@ describe('useExportImage', () => {
   });
 
   it('keeps the editor and deletes the temp file when saving fails', async () => {
-    const { services, result } = await setup();
+    const { services, result, allowLeave } = await setup();
     services.imageSaver.save.mockRejectedValue(new ServiceError('save-failed', 'nope'));
 
     await act(() => result.current.exportImage());
 
-    expect(toast()).toMatchObject({ message: EXPORT_ERROR_MESSAGE, variant: 'error' });
+    expect(toast()).toMatchObject({ message: `${EXPORT_ERROR_MESSAGE} (save)`, variant: 'error' });
     expect(dismissTo).not.toHaveBeenCalled();
+    expect(allowLeave).not.toHaveBeenCalled();
     expect(useEditorStore.getState().elements).toHaveLength(1);
     expect(services.fileStore.remove).toHaveBeenCalledWith('file:///tmp/export.png');
     expect(result.current.isExporting).toBe(false);
@@ -97,7 +100,7 @@ describe('useExportImage', () => {
 
     await act(() => result.current.exportImage());
 
-    expect(toast()).toMatchObject({ message: EXPORT_ERROR_MESSAGE });
+    expect(toast()).toMatchObject({ message: `${EXPORT_ERROR_MESSAGE} (render)` });
     expect(services.imageExporter.export).not.toHaveBeenCalled();
     expect(services.fileStore.remove).not.toHaveBeenCalled();
   });

@@ -3,7 +3,7 @@
  */
 import { Skia } from '@shopify/react-native-skia';
 // Skia's Jest mock replaces offscreen drawing with a no-op; use the real one on CanvasKit.
-import { drawAsImage as realDrawAsImage } from '@shopify/react-native-skia/lib/module/renderer/Offscreen';
+import { drawAsPicture as realDrawAsPicture } from '@shopify/react-native-skia/lib/module/renderer/Offscreen';
 
 import { makeStroke } from '@/store/editor/test-helpers';
 
@@ -11,7 +11,7 @@ import { renderEditedPhoto } from './render-edited-photo';
 
 /** A solid blue PNG standing in for the captured photo. */
 function bluePhotoData(width: number, height: number) {
-  const surface = Skia.Surface.MakeOffscreen(width, height)!;
+  const surface = Skia.Surface.Make(width, height)!;
   surface.getCanvas().clear(Skia.Color('#0000FF'));
   surface.flush();
   return Skia.Data.fromBytes(surface.makeImageSnapshot().encodeToBytes());
@@ -30,8 +30,8 @@ function pixel(image: ReturnType<typeof Skia.Image.MakeImageFromEncoded>, x: num
 describe('renderEditedPhoto', () => {
   beforeEach(() => {
     jest.spyOn(Skia.Data, 'fromURI').mockResolvedValue(bluePhotoData(600, 800));
-    jest.requireMock<{ drawAsImage: unknown }>('@shopify/react-native-skia').drawAsImage =
-      realDrawAsImage;
+    jest.requireMock<{ drawAsPicture: unknown }>('@shopify/react-native-skia').drawAsPicture =
+      realDrawAsPicture;
   });
 
   it('draws the photo and elements at screen resolution, capped by the photo size', async () => {

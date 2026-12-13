@@ -11,7 +11,9 @@ import { ServiceError } from '../errors';
 export const expoImageSaver: ImageSaver = {
   async requestPermission() {
     try {
-      const response = await requestPermissionsAsync(true, ['photo']);
+      // Write-only, with no granular list: Expo Go on Android rejects any request naming `photo`.
+      // Saving needs no read access (Android 10+ writes through MediaStore; iOS uses add-only).
+      const response = await requestPermissionsAsync(true);
       return response.granted;
     } catch (cause) {
       throw new ServiceError('permission-denied', 'Could not request photo library access', {
