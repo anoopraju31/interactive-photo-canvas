@@ -57,6 +57,7 @@ export function rectCenter(rect: Rect): Point {
 
 /** Restricts `value` to the range `[min, max]`. */
 export function clamp(value: number, min: number, max: number): number {
+  'worklet';
   return Math.min(Math.max(value, min), max);
 }
 
@@ -69,6 +70,7 @@ export function stickerRect(
   natural: Size,
   canvasWidth: number,
 ): Rect {
+  'worklet';
   const width = canvasWidth * STICKER_DEFAULT_WIDTH_RATIO * scale;
   const height = natural.width > 0 ? (width * natural.height) / natural.width : 0;
   return { x: x - width / 2, y: y - height / 2, width, height };
@@ -76,6 +78,7 @@ export function stickerRect(
 
 /** `rect` grown by `padding` on every side. */
 export function padRect(rect: Rect, padding: number): Rect {
+  'worklet';
   return {
     x: rect.x - padding,
     y: rect.y - padding,

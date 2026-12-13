@@ -14,6 +14,8 @@ export type ToolHandle = {
   gesture: ToolGesture;
   /** Skia nodes drawn above the elements while the tool is active, e.g. the live stroke. */
   overlay?: ReactNode;
+  /** An element the canvas must not draw because the overlay draws it, e.g. a sticker being moved. */
+  hiddenElementId?: string | null;
 };
 
 /**

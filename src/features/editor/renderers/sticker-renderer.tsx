@@ -4,7 +4,7 @@ import { StickerGraphic } from '@/features/editor/stickers';
 import type { StickerElement } from '@/types/editor';
 import { padRect, stickerRect } from '@/utils/geometry';
 
-import { SelectionOutline } from './selection-outline';
+import { SelectionOutline, selectionRRect } from './selection-outline';
 import type { ElementRendererProps } from './types';
 
 /**
@@ -24,7 +24,9 @@ export function StickerRenderer({
   return (
     <>
       <StickerGraphic sticker={sticker} rect={rect} />
-      {isSelected ? <SelectionOutline rect={padRect(rect, SELECTION_PADDING)} /> : null}
+      {isSelected ? (
+        <SelectionOutline rrect={selectionRRect(padRect(rect, SELECTION_PADDING))} />
+      ) : null}
     </>
   );
 }

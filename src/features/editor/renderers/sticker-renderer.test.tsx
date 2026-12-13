@@ -9,7 +9,10 @@ import { StickerRenderer } from './sticker-renderer';
 // Skia cannot decode SVG in Jest: check what would be drawn, not the pixels.
 jest.mock('@/features/editor/stickers', () => ({ StickerGraphic: jest.fn(() => null) }));
 
-jest.mock('./selection-outline', () => ({ SelectionOutline: jest.fn(() => null) }));
+jest.mock('./selection-outline', () => ({
+  SelectionOutline: jest.fn(() => null),
+  selectionRRect: jest.requireActual('./selection-outline').selectionRRect,
+}));
 
 const mockGraphic = StickerGraphic as jest.Mock;
 const mockOutline = SelectionOutline as jest.Mock;
@@ -57,7 +60,7 @@ describe('StickerRenderer', () => {
 
     await rerender(<StickerRenderer element={element} isSelected canvasSize={CANVAS} />);
 
-    expect(mockOutline.mock.lastCall?.[0].rect).toEqual({
+    expect(mockOutline.mock.lastCall?.[0].rrect.rect).toEqual({
       x: 84,
       y: 159.5,
       width: 132,

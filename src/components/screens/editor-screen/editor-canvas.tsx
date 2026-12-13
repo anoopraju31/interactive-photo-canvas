@@ -7,7 +7,7 @@ import { palette } from '@/constants/palette';
 import { CanvasElementView } from '@/features/editor/renderers';
 import { tools, type Tool } from '@/features/editor/tools';
 import { useToast } from '@/hooks/use-toast';
-import type { CanvasElement, Size, ToolId } from '@/types/editor';
+import type { CanvasElement, Rect, Size, ToolId } from '@/types/editor';
 import { stickerSelectionRect } from '@/utils/geometry';
 
 import { SelectionDeleteButton } from './selection-delete-button';
@@ -45,10 +45,11 @@ export function EditorCanvas({
     toast.error(PHOTO_LOAD_ERROR_MESSAGE);
   });
   const selected = elements.find((el) => el.id === selectedId);
-  const selection =
+  const selectionRect =
     activeTool === 'select' && selected?.type === 'sticker'
       ? stickerSelectionRect(selected, size.width)
       : null;
+  const selection = selected && selectionRect ? { id: selected.id, rect: selectionRect } : null;
 
   return (
     <View
@@ -66,6 +67,8 @@ export function EditorCanvas({
         image={image}
         elements={elements}
         selectedId={selectedId}
+        selection={selection}
+        onDelete={onDelete}
       />
       {!image ? (
         <View pointerEvents="none" className="absolute inset-0 items-center justify-center p-6">
@@ -78,13 +81,6 @@ export function EditorCanvas({
           )}
         </View>
       ) : null}
-      {selected && selection ? (
-        <SelectionDeleteButton
-          selection={selection}
-          canvasSize={size}
-          onPress={() => onDelete(selected.id)}
-        />
-      ) : null}
     </View>
   );
 }
@@ -95,27 +91,59 @@ type ToolSurfaceProps = {
   image: SkImage | null;
   elements: CanvasElement[];
   selectedId: string | null;
+  /** The selected sticker in the select tool, for its delete button. */
+  selection: { id: string; rect: Rect } | null;
+  onDelete: (id: string) => void;
 };
 
-function ToolSurface({ tool, size, image, elements, selectedId }: ToolSurfaceProps) {
-  const { gesture, overlay } = tool.useTool({ canvasSize: size });
+function ToolSurface({
+  tool,
+  size,
+  image,
+  elements,
+  selectedId,
+  selection,
+  onDelete,
+}: ToolSurfaceProps) {
+  const { gesture, overlay, hiddenElementId } = tool.useTool({ canvasSize: size });
+  // While the tool draws an element itself (e.g. a sticker being moved), skip it here and hide its
+  // delete button: the button would otherwise sit at the old position.
+  const isTransforming = hiddenElementId != null;
 
   return (
-    <GestureDetector gesture={gesture}>
-      <Canvas style={{ width: size.width, height: size.height }} testID="editor-canvas">
-        {image ? (
-          <Image image={image} x={0} y={0} width={size.width} height={size.height} fit="contain" />
-        ) : null}
-        {elements.map((element) => (
-          <CanvasElementView
-            key={element.id}
-            element={element}
-            isSelected={element.id === selectedId}
-            canvasSize={size}
-          />
-        ))}
-        {overlay}
-      </Canvas>
-    </GestureDetector>
+    <>
+      <GestureDetector gesture={gesture}>
+        <Canvas style={{ width: size.width, height: size.height }} testID="editor-canvas">
+          {image ? (
+            <Image
+              image={image}
+              x={0}
+              y={0}
+              width={size.width}
+              height={size.height}
+              fit="contain"
+            />
+          ) : null}
+          {elements.map((element) =>
+            element.id === hiddenElementId ? null : (
+              <CanvasElementView
+                key={element.id}
+                element={element}
+                isSelected={element.id === selectedId}
+                canvasSize={size}
+              />
+            ),
+          )}
+          {overlay}
+        </Canvas>
+      </GestureDetector>
+      {selection && !isTransforming ? (
+        <SelectionDeleteButton
+          selection={selection.rect}
+          canvasSize={size}
+          onPress={() => onDelete(selection.id)}
+        />
+      ) : null}
+    </>
   );
 }

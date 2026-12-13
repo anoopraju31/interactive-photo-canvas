@@ -1,4 +1,4 @@
-import { Image, ImageSVG } from '@shopify/react-native-skia';
+import { Group, Image, ImageSVG } from '@shopify/react-native-skia';
 
 import type { Rect } from '@/types/editor';
 import type { StickerDefinition } from '@/types/sticker';
@@ -18,7 +18,14 @@ export function StickerGraphic({ sticker, rect }: StickerGraphicProps) {
 
   const { x, y, width, height } = rect;
   if (asset.format === 'svg') {
-    return <ImageSVG svg={asset.svg} x={x} y={y} width={width} height={height} />;
+    // `ImageSVG`'s width/height only set the container: an SVG with its own width/height attributes
+    // (as Figma exports) is drawn at its natural size. Scale it to the rect explicitly.
+    const scale = sticker.width > 0 ? width / sticker.width : 1;
+    return (
+      <Group transform={[{ translateX: x }, { translateY: y }, { scale }]}>
+        <ImageSVG svg={asset.svg} x={0} y={0} width={sticker.width} height={sticker.height} />
+      </Group>
+    );
   }
   return <Image image={asset.image} x={x} y={y} width={width} height={height} fit="contain" />;
 }
